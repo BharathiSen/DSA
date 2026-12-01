@@ -313,7 +313,14 @@ export function dueReviews(problems: Problem[], s: Store = store) {
 
 /** Import the old tracker's "Export backup" JSON ({id: {d, r, n}}) or a DSA Quest export. */
 export function importBackup(json: string, problems: Problem[]) {
-  const data = JSON.parse(json);
+  if (/^\s*<(!doctype|html)/i.test(json))
+    throw new Error("That's the tracker page itself, not a backup. Open dsa-tracker.html in the browser where you ticked problems, click \"Export backup\", and import the downloaded dsa-tracker-backup.json.");
+  let data;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    throw new Error("Not a valid backup file — choose the .json file from the tracker's \"Export backup\" (or a DSA Quest export).");
+  }
   if (data && data.v === 1 && data.p) {
     store = data;
     emit();

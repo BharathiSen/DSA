@@ -11,6 +11,7 @@ import { setDone, simFinish, useStore } from "../game/progress";
 import { CodingAgent, TestTable } from "../viz/Agent";
 import { DiffTag } from "../ui/common";
 import { starter } from "../ui/starter";
+import { StatementView } from "../ui/Statement";
 
 type Mode = "oa" | "phone" | "onsite";
 const MODES: Record<Mode, { name: string; icon: string; mins: number; slots: Diff[][]; blurb: string }> = {
@@ -246,8 +247,9 @@ function Session({ session, setSession, onFinish }: { session: Sess; setSession:
             <DiffTag d={q.p.diff} />
             {q.freq !== undefined && <span className="tag" title="how often this company asks it">🔥 freq {q.freq}</span>}
           </div>
-          <p style={{ marginTop: 10, fontSize: "1.02rem" }}>{q.p.summary}</p>
-          <div className="callout"><span className="kicker">example</span><div className="mono small">{q.p.example}</div></div>
+          <div style={{ marginTop: 10 }}>
+            <StatementView key={q.p.id} p={q.p} initial={session.mode === "oa" ? "oa" : "lc"} compact />
+          </div>
           <p className="muted small" style={{ marginTop: 10 }}>Call signature: <code>{q.p.call.split("(")[0]}(…)</code> — keep the same name. Hidden tests include edge cases and random inputs.</p>
           {session.assist && (
             <div style={{ marginTop: 12 }}>

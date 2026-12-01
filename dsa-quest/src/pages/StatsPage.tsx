@@ -125,7 +125,7 @@ export default function StatsPage() {
         <button className="btn" onClick={() => fileRef.current?.click()}>⬆ Import (tracker or DSA Quest backup)</button>
         <input ref={fileRef} type="file" accept=".json" hidden onChange={(e) => {
           const f = e.target.files?.[0];
-          if (f) f.text().then((t) => { try { importBackup(t, PROBLEMS); } catch { alert("Not a valid backup file."); } });
+          if (f) f.text().then((t) => { try { importBackup(t, PROBLEMS); } catch (err) { alert((err as Error).message); } });
         }} />
         <button className="btn" onClick={toggleSound}>{s.sound ? "🔊 Sound on" : "🔇 Sound off"}</button>
         <span className="muted small">Progress lives in this browser's storage — export a backup before switching devices.</span>

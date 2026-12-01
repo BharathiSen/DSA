@@ -408,3 +408,17 @@ table.dry td { vertical-align: middle; }
 .amsg.agent { background: var(--panel2); border: 1px solid var(--line); }
 .amsg.you { align-self: flex-end; background: rgba(34, 211, 238, 0.15); border: 1px solid rgba(34, 211, 238, 0.4); }
 .agent-actions { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px; border-top: 1px solid var(--line); }
+
+/* ---------- problem statements ---------- */
+.statement .st-desc { font-size: 1rem; line-height: 1.65; }
+.statement.compact .st-desc { font-size: 0.93rem; }
+.statement .st-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--cyan); }
+.statement .st-h { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 14px 0 6px; }
+.statement pre { margin: 0; background: #08080e; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; white-space: pre-wrap; word-break: break-word; }
+.statement .st-example { margin-top: 6px; }
+.statement .st-cons { margin: 0; padding-left: 20px; }
+.statement .st-cons li { margin: 3px 0; }
+.statement .st-sample { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 700px) { .statement .st-sample { grid-template-columns: 1fr; } }
+.statement code { font-size: 0.85em; background: rgba(167, 139, 250, 0.12); padding: 1px 5px; border-radius: 5px; }
+.statement pre code { background: none; padding: 0; }

@@ -27,8 +27,8 @@ export default function MapPage() {
       try {
         importBackup(t, PROBLEMS);
         dismiss();
-      } catch {
-        alert("That file isn't a valid tracker / DSA Quest backup.");
+      } catch (err) {
+        alert((err as Error).message);
       }
     });
   };

@@ -9,6 +9,7 @@ import { ComplexityRace, DryRun, EdgeHunter } from "../viz/Interview";
 import { CodeView } from "../viz/CodeView";
 import { starter } from "../ui/starter";
 import { CodingAgent } from "../viz/Agent";
+import { StatementView } from "../ui/Statement";
 import { useTrace } from "../engine/useTrace";
 import { runTests } from "../engine/runner";
 import type { TestRow } from "../engine/types";
@@ -156,12 +157,9 @@ function Brief({ p, onGo }: { p: Problem; onGo: (t: Tab) => void }) {
   return (
     <div className="grid2">
       <div className="card">
-        <div className="kicker">the problem (in short)</div>
-        <p style={{ fontSize: "1.05rem", marginTop: 6 }}>{p.summary}</p>
-        <div className="callout" style={{ marginTop: 10 }}>
-          <span className="kicker">example</span>
-          <div className="mono small" style={{ marginTop: 4 }}>{p.example}</div>
-        </div>
+        <div className="kicker">the problem</div>
+        <div className="callout" style={{ margin: "6px 0 12px" }}><b>In one line:</b> {p.summary}</div>
+        <StatementView p={p} />
         <div className="row gap" style={{ marginTop: 14 }}>
           <button className="btn primary" onClick={() => onGo("viz")}>▶ Watch it run</button>
           <button className="btn" onClick={() => onGo("practice")}>⌨️ Solve it myself</button>
@@ -403,6 +401,10 @@ function Practice({ p }: { p: Problem }) {
       <BossBar p={p} fight={fight} onStart={() => { setCode(starter(p.code)); setRows(null); setBossMsg(""); setFight(Date.now()); }} onQuit={() => setFight(null)} />
     )}
     {bossMsg && <div className="callout pink" style={{ marginBottom: 12 }}><b>{bossMsg}</b></div>}
+    <details className="card" style={{ marginBottom: 12 }}>
+      <summary style={{ cursor: "pointer", fontWeight: 600 }}>📄 Problem statement (LeetCode / OA style)</summary>
+      <div style={{ marginTop: 10 }}><StatementView p={p} compact /></div>
+    </details>
     <div className="grid2">
       <div>
         <div className="row gap" style={{ marginBottom: 8 }}>

@@ -1,0 +1,5742 @@
+{
+"2164": {
+"examples": [
+{
+"input": "nums = [4,1,2,3,7,5]",
+"output": "[2,5,4,3,7,1]"
+},
+{
+"input": "nums = [2,1]",
+"output": "[2,1]"
+},
+{
+"input": "nums = [5]",
+"output": "[5]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "6\n4 1 2 3 7 5",
+"out": "2 5 4 3 7 1"
+},
+{
+"in": "2\n2 1",
+"out": "2 1"
+},
+{
+"in": "1\n5",
+"out": "5"
+}
+]
+}
+},
+"x-counter": {
+"examples": [
+{
+"input": "nums = [1,2,1,3,2,1]",
+"output": "[{1: 3, 2: 2, 3: 1},[[1,3],[2,2]],0]"
+},
+{
+"input": "nums = []",
+"output": "[{},[],0]"
+},
+{
+"input": "nums = [7,7,7]",
+"output": "[{7: 3},[[7,3]],0]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print each part of the answer on its own line.",
+"samples": [
+{
+"in": "6\n1 2 1 3 2 1",
+"out": "{1: 3, 2: 2, 3: 1}\n[[1,3],[2,2]]\n0"
+},
+{
+"in": "0\n",
+"out": "{}\n[]\n0"
+},
+{
+"in": "3\n7 7 7",
+"out": "{7: 3}\n[[7,3]]\n0"
+}
+]
+}
+},
+"387": {
+"examples": [
+{
+"input": "s = \"loveleetcode\"",
+"output": "2"
+},
+{
+"input": "s = \"aabbcd\"",
+"output": "4"
+},
+{
+"input": "s = \"leetcode\"",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "loveleetcode",
+"out": "2"
+},
+{
+"in": "aabbcd",
+"out": "4"
+},
+{
+"in": "leetcode",
+"out": "0"
+}
+]
+}
+},
+"x-fnrc": {
+"examples": [
+{
+"input": "s = \"swiss\"",
+"output": "\"w\""
+},
+{
+"input": "s = \"aabb\"",
+"output": "null"
+},
+{
+"input": "s = \"abc\"",
+"output": "\"a\""
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "swiss",
+"out": "w"
+},
+{
+"in": "aabb",
+"out": "null"
+},
+{
+"in": "abc",
+"out": "a"
+}
+]
+}
+},
+"x-regid": {
+"examples": [
+{
+"input": "ids = [4,5,1,2,1,4,5]",
+"output": "2"
+},
+{
+"input": "ids = [1,1,2,2]",
+"output": "-1"
+},
+{
+"input": "ids = [42]",
+"output": "42"
+}
+],
+"oa": {
+"input": [
+"Line 1: an integer `N`, the number of registrations.",
+"Line 2: `N` space-separated registration IDs."
+],
+"output": "Print the first ID that occurs exactly once, or `-1`.",
+"samples": [
+{
+"in": "7\n4 5 1 2 1 4 5",
+"out": "2"
+},
+{
+"in": "4\n1 1 2 2",
+"out": "-1"
+},
+{
+"in": "1\n42",
+"out": "42"
+}
+]
+}
+},
+"303": {
+"examples": [
+{
+"input": "[\"NumArray\",\"sumRange\",\"sumRange\",\"sumRange\"]\n[[[-2,0,3,-5,2,-1]],[0,2],[2,5],[0,5]]",
+"output": "[null,1,-1,-3]"
+},
+{
+"input": "[\"NumArray\",\"sumRange\",\"sumRange\"]\n[[[5]],[0,0],[0,0]]",
+"output": "[null,5,5]"
+}
+],
+"oa": {
+"input": [
+"Line 1: the constructor argument(s) `nums` (space-separated).",
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "-2 0 3 -5 2 -1\n3\nsumRange 0 2\nsumRange 2 5\nsumRange 0 5",
+"out": "1\n-1\n-3"
+},
+{
+"in": "5\n2\nsumRange 0 0\nsumRange 0 0",
+"out": "5\n5"
+}
+]
+}
+},
+"560": {
+"examples": [
+{
+"input": "nums = [1,2,3,-2,2], k = 3",
+"output": "4"
+},
+{
+"input": "nums = [1,1,1], k = 2",
+"output": "2"
+},
+{
+"input": "nums = [1,-1,0], k = 0",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 2 3 -2 2\n3",
+"out": "4"
+},
+{
+"in": "3\n1 1 1\n2",
+"out": "2"
+},
+{
+"in": "3\n1 -1 0\n0",
+"out": "3"
+}
+]
+}
+},
+"974": {
+"examples": [
+{
+"input": "nums = [4,5,0,-2,-3,1], k = 5",
+"output": "7"
+},
+{
+"input": "nums = [5], k = 9",
+"output": "0"
+},
+{
+"input": "nums = [-1,2,9], k = 2",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n4 5 0 -2 -3 1\n5",
+"out": "7"
+},
+{
+"in": "1\n5\n9",
+"out": "0"
+},
+{
+"in": "3\n-1 2 9\n2",
+"out": "2"
+}
+]
+}
+},
+"525": {
+"examples": [
+{
+"input": "nums = [0,0,1,0,0,0,1,1]",
+"output": "6"
+},
+{
+"input": "nums = [0,1]",
+"output": "2"
+},
+{
+"input": "nums = [0,1,0]",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "8\n0 0 1 0 0 0 1 1",
+"out": "6"
+},
+{
+"in": "2\n0 1",
+"out": "2"
+},
+{
+"in": "3\n0 1 0",
+"out": "2"
+}
+]
+}
+},
+"325": {
+"examples": [
+{
+"input": "nums = [1,-1,5,-2,3], k = 3",
+"output": "4"
+},
+{
+"input": "nums = [-2,-1,2,1], k = 1",
+"output": "2"
+},
+{
+"input": "nums = [1,2], k = 5",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 -1 5 -2 3\n3",
+"out": "4"
+},
+{
+"in": "4\n-2 -1 2 1\n1",
+"out": "2"
+},
+{
+"in": "2\n1 2\n5",
+"out": "0"
+}
+]
+}
+},
+"217": {
+"examples": [
+{
+"input": "nums = [1,2,3,1]",
+"output": "true"
+},
+{
+"input": "nums = [1,2,3,4]",
+"output": "false"
+},
+{
+"input": "nums = []",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "4\n1 2 3 1",
+"out": "true"
+},
+{
+"in": "4\n1 2 3 4",
+"out": "false"
+},
+{
+"in": "0\n",
+"out": "false"
+}
+]
+}
+},
+"242": {
+"examples": [
+{
+"input": "s = \"anagram\", t = \"nagaram\"",
+"output": "true"
+},
+{
+"input": "s = \"rat\", t = \"car\"",
+"output": "false"
+},
+{
+"input": "s = \"ab\", t = \"a\"",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line.",
+"A string `t` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "anagram\nnagaram",
+"out": "true"
+},
+{
+"in": "rat\ncar",
+"out": "false"
+},
+{
+"in": "ab\na",
+"out": "false"
+}
+]
+}
+},
+"1": {
+"examples": [
+{
+"input": "nums = [2,7,11,15], target = 9",
+"output": "[0,1]"
+},
+{
+"input": "nums = [3,2,4], target = 6",
+"output": "[1,2]"
+},
+{
+"input": "nums = [3,3], target = 6",
+"output": "[0,1]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `target`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "4\n2 7 11 15\n9",
+"out": "0 1"
+},
+{
+"in": "3\n3 2 4\n6",
+"out": "1 2"
+},
+{
+"in": "2\n3 3\n6",
+"out": "0 1"
+}
+]
+}
+},
+"49": {
+"examples": [
+{
+"input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+"output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+},
+{
+"input": "strs = [\"\"]",
+"output": "[[\"\"]]"
+},
+{
+"input": "strs = [\"a\"]",
+"output": "[[\"a\"]]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` lines, each holding one string of `strs`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "6\neat\ntea\ntan\nate\nnat\nbat",
+"out": "3\neat tea ate\ntan nat\nbat"
+},
+{
+"in": "1\n",
+"out": "1\n"
+},
+{
+"in": "1\na",
+"out": "1\na"
+}
+]
+}
+},
+"347": {
+"examples": [
+{
+"input": "nums = [1,1,1,2,2,3], k = 2",
+"output": "[1,2]"
+},
+{
+"input": "nums = [1], k = 1",
+"output": "[1]"
+},
+{
+"input": "nums = [4,4,5,5,5,6], k = 1",
+"output": "[5]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "6\n1 1 1 2 2 3\n2",
+"out": "1 2"
+},
+{
+"in": "1\n1\n1",
+"out": "1"
+},
+{
+"in": "6\n4 4 5 5 5 6\n1",
+"out": "5"
+}
+]
+}
+},
+"238": {
+"examples": [
+{
+"input": "nums = [1,2,3,4]",
+"output": "[24,12,8,6]"
+},
+{
+"input": "nums = [-1,1,0,-3,3]",
+"output": "[0,0,9,0,0]"
+},
+{
+"input": "nums = [2,3]",
+"output": "[3,2]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "4\n1 2 3 4",
+"out": "24 12 8 6"
+},
+{
+"in": "5\n-1 1 0 -3 3",
+"out": "0 0 9 0 0"
+},
+{
+"in": "2\n2 3",
+"out": "3 2"
+}
+]
+}
+},
+"36": {
+"examples": [
+{
+"input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `board`), then `r` lines with `c` space-separated values."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "9 9\n5 3 . . 7 . . . .\n6 . . 1 9 5 . . .\n. 9 8 . . . . 6 .\n8 . . . 6 . . . 3\n4 . . 8 . 3 . . 1\n7 . . . 2 . . . 6\n. 6 . . . . 2 8 .\n. . . 4 1 9 . . 5\n. . . . 8 . . 7 9",
+"out": "true"
+}
+]
+}
+},
+"271": {
+"examples": [
+{
+"input": "strs = [\"lint\",\"co#de\",\"\"]",
+"output": "[\"lint\",\"co#de\",\"\"]"
+},
+{
+"input": "strs = []",
+"output": "[]"
+},
+{
+"input": "strs = [\"#\",\"##\",\"12#ab\"]",
+"output": "[\"#\",\"##\",\"12#ab\"]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` lines, each holding one string of `strs`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "3\nlint\nco#de\n",
+"out": "lint co#de "
+},
+{
+"in": "0\n",
+"out": "[]"
+},
+{
+"in": "3\n#\n##\n12#ab",
+"out": "# ## 12#ab"
+}
+]
+}
+},
+"128": {
+"examples": [
+{
+"input": "nums = [100,4,200,1,3,2]",
+"output": "4"
+},
+{
+"input": "nums = [0,3,7,2,5,8,4,6,0,1]",
+"output": "9"
+},
+{
+"input": "nums = []",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n100 4 200 1 3 2",
+"out": "4"
+},
+{
+"in": "10\n0 3 7 2 5 8 4 6 0 1",
+"out": "9"
+},
+{
+"in": "0\n",
+"out": "0"
+}
+]
+}
+},
+"x-setbits": {
+"examples": [
+{
+"input": "a = 5, b = 15",
+"output": "2"
+},
+{
+"input": "a = 14, b = 6",
+"output": "6"
+},
+{
+"input": "a = 10, b = 12",
+"output": "4"
+}
+],
+"oa": {
+"input": [
+"A single integer `a`.",
+"A single integer `b`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n15",
+"out": "2"
+},
+{
+"in": "14\n6",
+"out": "6"
+},
+{
+"in": "10\n12",
+"out": "4"
+}
+]
+}
+},
+"136": {
+"examples": [
+{
+"input": "nums = [4,1,2,1,2]",
+"output": "4"
+},
+{
+"input": "nums = [2,2,1]",
+"output": "1"
+},
+{
+"input": "nums = [1]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n4 1 2 1 2",
+"out": "4"
+},
+{
+"in": "3\n2 2 1",
+"out": "1"
+},
+{
+"in": "1\n1",
+"out": "1"
+}
+]
+}
+},
+"191": {
+"examples": [
+{
+"input": "n = 11",
+"output": "3"
+},
+{
+"input": "n = 128",
+"output": "1"
+},
+{
+"input": "n = 2147483645",
+"output": "30"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "11",
+"out": "3"
+},
+{
+"in": "128",
+"out": "1"
+},
+{
+"in": "2147483645",
+"out": "30"
+}
+]
+}
+},
+"338": {
+"examples": [
+{
+"input": "n = 8",
+"output": "[0,1,1,2,1,2,2,3,1]"
+},
+{
+"input": "n = 0",
+"output": "[0]"
+},
+{
+"input": "n = 5",
+"output": "[0,1,1,2,1,2]"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "8",
+"out": "0 1 1 2 1 2 2 3 1"
+},
+{
+"in": "0",
+"out": "0"
+},
+{
+"in": "5",
+"out": "0 1 1 2 1 2"
+}
+]
+}
+},
+"268": {
+"examples": [
+{
+"input": "nums = [3,0,1]",
+"output": "2"
+},
+{
+"input": "nums = [0,1]",
+"output": "2"
+},
+{
+"input": "nums = [9,6,4,2,3,5,7,0,1]",
+"output": "8"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n3 0 1",
+"out": "2"
+},
+{
+"in": "2\n0 1",
+"out": "2"
+},
+{
+"in": "9\n9 6 4 2 3 5 7 0 1",
+"out": "8"
+}
+]
+}
+},
+"190": {
+"examples": [
+{
+"input": "n = 43261596",
+"output": "964176192"
+},
+{
+"input": "n = 4294967293",
+"output": "3221225471"
+},
+{
+"input": "n = 1",
+"output": "2147483648"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "43261596",
+"out": "964176192"
+},
+{
+"in": "4294967293",
+"out": "3221225471"
+},
+{
+"in": "1",
+"out": "2147483648"
+}
+]
+}
+},
+"7": {
+"examples": [
+{
+"input": "x = -123",
+"output": "-321"
+},
+{
+"input": "x = 123",
+"output": "321"
+},
+{
+"input": "x = 120",
+"output": "21"
+}
+],
+"oa": {
+"input": [
+"A single integer `x`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "-123",
+"out": "-321"
+},
+{
+"in": "123",
+"out": "321"
+},
+{
+"in": "120",
+"out": "21"
+}
+]
+}
+},
+"371": {
+"examples": [
+{
+"input": "a = 5, b = 3",
+"output": "8"
+},
+{
+"input": "a = 1, b = 2",
+"output": "3"
+},
+{
+"input": "a = -2, b = 3",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A single integer `a`.",
+"A single integer `b`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n3",
+"out": "8"
+},
+{
+"in": "1\n2",
+"out": "3"
+},
+{
+"in": "-2\n3",
+"out": "1"
+}
+]
+}
+},
+"344": {
+"examples": [
+{
+"input": "s = [\"h\",\"e\",\"l\",\"l\",\"o\"]",
+"output": "[\"o\",\"l\",\"l\",\"e\",\"h\"]"
+},
+{
+"input": "s = [\"H\",\"a\",\"n\",\"n\",\"a\",\"h\"]",
+"output": "[\"h\",\"a\",\"n\",\"n\",\"a\",\"H\"]"
+},
+{
+"input": "s = [\"a\"]",
+"output": "[\"a\"]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then a line with the `n` characters of `s` separated by spaces."
+],
+"output": "Modify in place, then print the resulting values: print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "5\nh e l l o",
+"out": "o l l e h"
+},
+{
+"in": "6\nH a n n a h",
+"out": "h a n n a H"
+},
+{
+"in": "1\na",
+"out": "a"
+}
+]
+}
+},
+"1470": {
+"examples": [
+{
+"input": "nums = [2,5,1,3,4,7], n = 3",
+"output": "[2,3,5,4,1,7]"
+},
+{
+"input": "nums = [1,1,2,2], n = 2",
+"output": "[1,2,1,2]"
+},
+{
+"input": "nums = [1,2], n = 1",
+"output": "[1,2]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `n`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "6\n2 5 1 3 4 7\n3",
+"out": "2 3 5 4 1 7"
+},
+{
+"in": "4\n1 1 2 2\n2",
+"out": "1 2 1 2"
+},
+{
+"in": "2\n1 2\n1",
+"out": "1 2"
+}
+]
+}
+},
+"1768": {
+"examples": [
+{
+"input": "word1 = \"ab\", word2 = \"pqrs\"",
+"output": "\"apbqrs\""
+},
+{
+"input": "word1 = \"abc\", word2 = \"pqr\"",
+"output": "\"apbqcr\""
+},
+{
+"input": "word1 = \"abcd\", word2 = \"pq\"",
+"output": "\"apbqcd\""
+}
+],
+"oa": {
+"input": [
+"A string `word1` on one line.",
+"A string `word2` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "ab\npqrs",
+"out": "apbqrs"
+},
+{
+"in": "abc\npqr",
+"out": "apbqcr"
+},
+{
+"in": "abcd\npq",
+"out": "apbqcd"
+}
+]
+}
+},
+"26": {
+"examples": [
+{
+"input": "nums = [0,0,1,1,1,2,2,3,3,4]",
+"output": "5"
+},
+{
+"input": "nums = [1,1,2]",
+"output": "2"
+},
+{
+"input": "nums = [7]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "10\n0 0 1 1 1 2 2 3 3 4",
+"out": "5"
+},
+{
+"in": "3\n1 1 2",
+"out": "2"
+},
+{
+"in": "1\n7",
+"out": "1"
+}
+]
+}
+},
+"42": {
+"examples": [
+{
+"input": "height = [0,1,0,2,1,0,1,3,2,1,2,1]",
+"output": "6"
+},
+{
+"input": "height = [4,2,0,3,2,5]",
+"output": "9"
+},
+{
+"input": "height = []",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `height`), then a line with `n` space-separated values of `height`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+"out": "6"
+},
+{
+"in": "6\n4 2 0 3 2 5",
+"out": "9"
+},
+{
+"in": "0\n",
+"out": "0"
+}
+]
+}
+},
+"125": {
+"examples": [
+{
+"input": "s = \"Race, car!\"",
+"output": "true"
+},
+{
+"input": "s = \"race a car\"",
+"output": "false"
+},
+{
+"input": "s = \" \"",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "Race, car!",
+"out": "true"
+},
+{
+"in": "race a car",
+"out": "false"
+},
+{
+"in": " ",
+"out": "true"
+}
+]
+}
+},
+"167": {
+"examples": [
+{
+"input": "numbers = [1,3,4,5,7,11], target = 9",
+"output": "[3,4]"
+},
+{
+"input": "numbers = [2,3,4], target = 6",
+"output": "[1,3]"
+},
+{
+"input": "numbers = [-1,0], target = -1",
+"output": "[1,2]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `numbers`), then a line with `n` space-separated values of `numbers`.",
+"A single integer `target`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "6\n1 3 4 5 7 11\n9",
+"out": "3 4"
+},
+{
+"in": "3\n2 3 4\n6",
+"out": "1 3"
+},
+{
+"in": "2\n-1 0\n-1",
+"out": "1 2"
+}
+]
+}
+},
+"15": {
+"examples": [
+{
+"input": "nums = [-1,0,1,2,-1,-4]",
+"output": "[[-1,-1,2],[-1,0,1]]"
+},
+{
+"input": "nums = [0,0,0,0]",
+"output": "[[0,0,0]]"
+},
+{
+"input": "nums = [0,1,1]",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "6\n-1 0 1 2 -1 -4",
+"out": "2\n-1 -1 2\n-1 0 1"
+},
+{
+"in": "4\n0 0 0 0",
+"out": "1\n0 0 0"
+},
+{
+"in": "3\n0 1 1",
+"out": "[]"
+}
+]
+}
+},
+"11": {
+"examples": [
+{
+"input": "height = [1,8,6,2,5,4,8,3,7]",
+"output": "49"
+},
+{
+"input": "height = [1,1]",
+"output": "1"
+},
+{
+"input": "height = [4,3,2,1,4]",
+"output": "16"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `height`), then a line with `n` space-separated values of `height`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "9\n1 8 6 2 5 4 8 3 7",
+"out": "49"
+},
+{
+"in": "2\n1 1",
+"out": "1"
+},
+{
+"in": "5\n4 3 2 1 4",
+"out": "16"
+}
+]
+}
+},
+"643": {
+"examples": [
+{
+"input": "nums = [1,12,-5,-6,50,3], k = 4",
+"output": "12.75"
+},
+{
+"input": "nums = [5], k = 1",
+"output": "5.0"
+},
+{
+"input": "nums = [-1,-2,-3], k = 2",
+"output": "-1.5"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the answer rounded to 5 decimal places.",
+"samples": [
+{
+"in": "6\n1 12 -5 -6 50 3\n4",
+"out": "12.75"
+},
+{
+"in": "1\n5\n1",
+"out": "5.0"
+},
+{
+"in": "3\n-1 -2 -3\n2",
+"out": "-1.5"
+}
+]
+}
+},
+"209": {
+"examples": [
+{
+"input": "target = 7, nums = [2,3,1,2,4,3]",
+"output": "2"
+},
+{
+"input": "target = 4, nums = [1,4,4]",
+"output": "1"
+},
+{
+"input": "target = 11, nums = [1,1,1,1,1,1,1,1]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"A single integer `target`.",
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "7\n6\n2 3 1 2 4 3",
+"out": "2"
+},
+{
+"in": "4\n3\n1 4 4",
+"out": "1"
+},
+{
+"in": "11\n8\n1 1 1 1 1 1 1 1",
+"out": "0"
+}
+]
+}
+},
+"121": {
+"examples": [
+{
+"input": "prices = [7,1,5,3,6,4]",
+"output": "5"
+},
+{
+"input": "prices = [7,6,4,3,1]",
+"output": "0"
+},
+{
+"input": "prices = [2,4,1]",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `prices`), then a line with `n` space-separated values of `prices`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n7 1 5 3 6 4",
+"out": "5"
+},
+{
+"in": "5\n7 6 4 3 1",
+"out": "0"
+},
+{
+"in": "3\n2 4 1",
+"out": "2"
+}
+]
+}
+},
+"3": {
+"examples": [
+{
+"input": "s = \"abcabcbb\"",
+"output": "3"
+},
+{
+"input": "s = \"abba\"",
+"output": "2"
+},
+{
+"input": "s = \"bbbbb\"",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "abcabcbb",
+"out": "3"
+},
+{
+"in": "abba",
+"out": "2"
+},
+{
+"in": "bbbbb",
+"out": "1"
+}
+]
+}
+},
+"424": {
+"examples": [
+{
+"input": "s = \"AABABBA\", k = 1",
+"output": "4"
+},
+{
+"input": "s = \"ABAB\", k = 2",
+"output": "4"
+},
+{
+"input": "s = \"AAAA\", k = 0",
+"output": "4"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "AABABBA\n1",
+"out": "4"
+},
+{
+"in": "ABAB\n2",
+"out": "4"
+},
+{
+"in": "AAAA\n0",
+"out": "4"
+}
+]
+}
+},
+"567": {
+"examples": [
+{
+"input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+"output": "true"
+},
+{
+"input": "s1 = \"ab\", s2 = \"eidboaoo\"",
+"output": "false"
+},
+{
+"input": "s1 = \"adc\", s2 = \"dcda\"",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"A string `s1` on one line.",
+"A string `s2` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "ab\neidbaooo",
+"out": "true"
+},
+{
+"in": "ab\neidboaoo",
+"out": "false"
+},
+{
+"in": "adc\ndcda",
+"out": "true"
+}
+]
+}
+},
+"20": {
+"examples": [
+{
+"input": "s = \"([{}])\"",
+"output": "true"
+},
+{
+"input": "s = \"(]\"",
+"output": "false"
+},
+{
+"input": "s = \"([)]\"",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "([{}])",
+"out": "true"
+},
+{
+"in": "(]",
+"out": "false"
+},
+{
+"in": "([)]",
+"out": "false"
+}
+]
+}
+},
+"155": {
+"examples": [
+{
+"input": "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]\n[[],[-2],[0],[-3],[],[],[],[]]",
+"output": "[null,null,null,null,-3,null,0,-2]"
+},
+{
+"input": "[\"MinStack\",\"push\",\"push\",\"getMin\",\"pop\",\"getMin\"]\n[[],[1],[1],[],[],[]]",
+"output": "[null,null,null,1,null,1]"
+}
+],
+"oa": {
+"input": [
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "7\npush -2\npush 0\npush -3\ngetMin\npop\ntop\ngetMin",
+"out": "null\nnull\nnull\n-3\nnull\n0\n-2"
+},
+{
+"in": "5\npush 1\npush 1\ngetMin\npop\ngetMin",
+"out": "null\nnull\n1\nnull\n1"
+}
+]
+}
+},
+"150": {
+"examples": [
+{
+"input": "tokens = [\"4\",\"13\",\"5\",\"/\",\"+\"]",
+"output": "6"
+},
+{
+"input": "tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]",
+"output": "9"
+},
+{
+"input": "tokens = [\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]",
+"output": "22"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` lines, each holding one string of `tokens`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n4\n13\n5\n/\n+",
+"out": "6"
+},
+{
+"in": "5\n2 1 + 3 *",
+"out": "9"
+},
+{
+"in": "13\n10\n6\n9\n3\n+\n-11\n*\n/\n*\n17\n+\n5\n+",
+"out": "22"
+}
+]
+}
+},
+"739": {
+"examples": [
+{
+"input": "temps = [73,74,75,71,69,72,76,73]",
+"output": "[1,1,4,2,1,1,0,0]"
+},
+{
+"input": "temps = [30,40,50,60]",
+"output": "[1,1,1,0]"
+},
+{
+"input": "temps = [30,60,90]",
+"output": "[1,1,0]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `temps`), then a line with `n` space-separated values of `temps`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "8\n73 74 75 71 69 72 76 73",
+"out": "1 1 4 2 1 1 0 0"
+},
+{
+"in": "4\n30 40 50 60",
+"out": "1 1 1 0"
+},
+{
+"in": "3\n30 60 90",
+"out": "1 1 0"
+}
+]
+}
+},
+"22": {
+"examples": [
+{
+"input": "n = 2",
+"output": "[\"(())\",\"()()\"]"
+},
+{
+"input": "n = 1",
+"output": "[\"()\"]"
+},
+{
+"input": "n = 3",
+"output": "[\"((()))\",\"(()())\",\"(())()\",\"()(())\",\"()()()\"]"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "2",
+"out": "(()) ()()"
+},
+{
+"in": "1",
+"out": "()"
+},
+{
+"in": "3",
+"out": "((())) (()()) (())() ()(()) ()()()"
+}
+]
+}
+},
+"853": {
+"examples": [
+{
+"input": "target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]",
+"output": "3"
+},
+{
+"input": "target = 10, position = [3], speed = [3]",
+"output": "1"
+},
+{
+"input": "target = 100, position = [0,2,4], speed = [4,2,1]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A single integer `target`.",
+"An integer `n` (length of `position`), then a line with `n` space-separated values of `position`.",
+"An integer `n` (length of `speed`), then a line with `n` space-separated values of `speed`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "12\n5\n10 8 0 5 3\n5\n2 4 1 1 3",
+"out": "3"
+},
+{
+"in": "10\n1\n3\n1\n3",
+"out": "1"
+},
+{
+"in": "100\n3\n0 2 4\n3\n4 2 1",
+"out": "1"
+}
+]
+}
+},
+"x-lb": {
+"examples": [
+{
+"input": "nums = [1,3,5,7,9], target = 6",
+"output": "3"
+},
+{
+"input": "nums = [1,2,2,2,4,6], target = 2",
+"output": "1"
+},
+{
+"input": "nums = [1,3,5,7,9], target = 10",
+"output": "5"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `target`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 3 5 7 9\n6",
+"out": "3"
+},
+{
+"in": "6\n1 2 2 2 4 6\n2",
+"out": "1"
+},
+{
+"in": "5\n1 3 5 7 9\n10",
+"out": "5"
+}
+]
+}
+},
+"34": {
+"examples": [
+{
+"input": "nums = [5,7,7,8,8,10], target = 8",
+"output": "[3,4]"
+},
+{
+"input": "nums = [5,7,7,8,8,10], target = 6",
+"output": "[-1,-1]"
+},
+{
+"input": "nums = [], target = 0",
+"output": "[-1,-1]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `target`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "6\n5 7 7 8 8 10\n8",
+"out": "3 4"
+},
+{
+"in": "6\n5 7 7 8 8 10\n6",
+"out": "-1 -1"
+},
+{
+"in": "0\n\n0",
+"out": "-1 -1"
+}
+]
+}
+},
+"704": {
+"examples": [
+{
+"input": "nums = [-1,0,3,5,9,12], target = 9",
+"output": "4"
+},
+{
+"input": "nums = [-1,0,3,5,9,12], target = 2",
+"output": "-1"
+},
+{
+"input": "nums = [5], target = 5",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `target`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n-1 0 3 5 9 12\n9",
+"out": "4"
+},
+{
+"in": "6\n-1 0 3 5 9 12\n2",
+"out": "-1"
+},
+{
+"in": "1\n5\n5",
+"out": "0"
+}
+]
+}
+},
+"74": {
+"examples": [
+{
+"input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 16",
+"output": "true"
+},
+{
+"input": "matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13",
+"output": "false"
+},
+{
+"input": "matrix = [[1]], target = 1",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `matrix`), then `r` lines with `c` space-separated values.",
+"A single integer `target`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n16",
+"out": "true"
+},
+{
+"in": "3 4\n1 3 5 7\n10 11 16 20\n23 30 34 60\n13",
+"out": "false"
+},
+{
+"in": "1 1\n1\n1",
+"out": "true"
+}
+]
+}
+},
+"875": {
+"examples": [
+{
+"input": "piles = [3,6,7,11], h = 8",
+"output": "4"
+},
+{
+"input": "piles = [30,11,23,4,20], h = 5",
+"output": "30"
+},
+{
+"input": "piles = [30,11,23,4,20], h = 6",
+"output": "23"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `piles`), then a line with `n` space-separated values of `piles`.",
+"A single integer `h`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "4\n3 6 7 11\n8",
+"out": "4"
+},
+{
+"in": "5\n30 11 23 4 20\n5",
+"out": "30"
+},
+{
+"in": "5\n30 11 23 4 20\n6",
+"out": "23"
+}
+]
+}
+},
+"153": {
+"examples": [
+{
+"input": "nums = [4,5,6,7,0,1,2]",
+"output": "0"
+},
+{
+"input": "nums = [3,4,5,1,2]",
+"output": "1"
+},
+{
+"input": "nums = [11,13,15,17]",
+"output": "11"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "7\n4 5 6 7 0 1 2",
+"out": "0"
+},
+{
+"in": "5\n3 4 5 1 2",
+"out": "1"
+},
+{
+"in": "4\n11 13 15 17",
+"out": "11"
+}
+]
+}
+},
+"33": {
+"examples": [
+{
+"input": "nums = [4,5,6,7,0,1,2], target = 0",
+"output": "4"
+},
+{
+"input": "nums = [4,5,6,7,0,1,2], target = 3",
+"output": "-1"
+},
+{
+"input": "nums = [1], target = 0",
+"output": "-1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `target`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "7\n4 5 6 7 0 1 2\n0",
+"out": "4"
+},
+{
+"in": "7\n4 5 6 7 0 1 2\n3",
+"out": "-1"
+},
+{
+"in": "1\n1\n0",
+"out": "-1"
+}
+]
+}
+},
+"981": {
+"examples": [
+{
+"input": "[\"TimeMap\",\"set\",\"get\",\"get\",\"set\",\"get\",\"get\"]\n[[],[\"foo\",\"bar\",1],[\"foo\",1],[\"foo\",3],[\"foo\",\"bar2\",4],[\"foo\",4],[\"foo\",5]]",
+"output": "[null,null,\"bar\",\"bar\",null,\"bar2\",\"bar2\"]"
+},
+{
+"input": "[\"TimeMap\",\"set\",\"get\",\"get\"]\n[[],[\"a\",\"x\",5],[\"a\",4],[\"b\",9]]",
+"output": "[null,null,\"\",\"\"]"
+}
+],
+"oa": {
+"input": [
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "6\nset foo bar 1\nget foo 1\nget foo 3\nset foo bar2 4\nget foo 4\nget foo 5",
+"out": "null\nbar\nbar\nnull\nbar2\nbar2"
+},
+{
+"in": "3\nset a x 5\nget a 4\nget b 9",
+"out": "null\n\n"
+}
+]
+}
+},
+"206": {
+"examples": [
+{
+"input": "head = [1,2,3,4]",
+"output": "[4,3,2,1]"
+},
+{
+"input": "head = []",
+"output": "[]"
+},
+{
+"input": "head = [7]",
+"output": "[7]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` space-separated node values of the linked list `head` (head first)."
+],
+"output": "Print the resulting linked list's values space-separated (print `[]` if it is empty).",
+"samples": [
+{
+"in": "4\n1 2 3 4",
+"out": "4 3 2 1"
+},
+{
+"in": "0\n",
+"out": "[]"
+},
+{
+"in": "1\n7",
+"out": "7"
+}
+]
+}
+},
+"21": {
+"examples": [
+{
+"input": "list1 = [1,2,4], list2 = [1,3,4]",
+"output": "[1,1,2,3,4,4]"
+},
+{
+"input": "list1 = [], list2 = [0]",
+"output": "[0]"
+},
+{
+"input": "list1 = [5], list2 = [1,2,3]",
+"output": "[1,2,3,5]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` space-separated node values of the linked list `list1` (head first).",
+"An integer `n`, then `n` space-separated node values of the linked list `list2` (head first)."
+],
+"output": "Print the resulting linked list's values space-separated (print `[]` if it is empty).",
+"samples": [
+{
+"in": "3\n1 2 4\n3\n1 3 4",
+"out": "1 1 2 3 4 4"
+},
+{
+"in": "0\n\n1\n0",
+"out": "0"
+},
+{
+"in": "1\n5\n3\n1 2 3",
+"out": "1 2 3 5"
+}
+]
+}
+},
+"141": {
+"examples": [
+{
+"input": "head = [3,2,0,-4], pos = 1",
+"output": "true"
+},
+{
+"input": "head = [1,2], pos = 0",
+"output": "true"
+},
+{
+"input": "head = [1]",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` space-separated node values of the linked list `head` (head first).",
+"An integer `pos`: the index the tail links back to (`-1` = no cycle)."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "4\n3 2 0 -4\n1",
+"out": "true"
+},
+{
+"in": "2\n1 2\n0",
+"out": "true"
+},
+{
+"in": "1\n1",
+"out": "false"
+}
+]
+}
+},
+"19": {
+"examples": [
+{
+"input": "head = [1,2,3,4,5], n = 2",
+"output": "[1,2,3,5]"
+},
+{
+"input": "head = [1], n = 1",
+"output": "[]"
+},
+{
+"input": "head = [1,2], n = 2",
+"output": "[2]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` space-separated node values of the linked list `head` (head first).",
+"A single integer `n`."
+],
+"output": "Print the resulting linked list's values space-separated (print `[]` if it is empty).",
+"samples": [
+{
+"in": "5\n1 2 3 4 5\n2",
+"out": "1 2 3 5"
+},
+{
+"in": "1\n1\n1",
+"out": "[]"
+},
+{
+"in": "2\n1 2\n2",
+"out": "2"
+}
+]
+}
+},
+"143": {
+"examples": [
+{
+"input": "head = [1,2,3,4,5]",
+"output": "[1,5,2,4,3]"
+},
+{
+"input": "head = [1,2,3,4]",
+"output": "[1,4,2,3]"
+},
+{
+"input": "head = [1]",
+"output": "[1]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` space-separated node values of the linked list `head` (head first)."
+],
+"output": "Print the resulting linked list's values space-separated (print `[]` if it is empty).",
+"samples": [
+{
+"in": "5\n1 2 3 4 5",
+"out": "1 5 2 4 3"
+},
+{
+"in": "4\n1 2 3 4",
+"out": "1 4 2 3"
+},
+{
+"in": "1\n1",
+"out": "1"
+}
+]
+}
+},
+"2": {
+"examples": [
+{
+"input": "l1 = [2,4,3], l2 = [5,6,4]",
+"output": "[7,0,8]"
+},
+{
+"input": "l1 = [9,9,9,9], l2 = [9,9,9]",
+"output": "[8,9,9,0,1]"
+},
+{
+"input": "l1 = [0], l2 = [0]",
+"output": "[0]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` space-separated node values of the linked list `l1` (head first).",
+"An integer `n`, then `n` space-separated node values of the linked list `l2` (head first)."
+],
+"output": "Print the resulting linked list's values space-separated (print `[]` if it is empty).",
+"samples": [
+{
+"in": "3\n2 4 3\n3\n5 6 4",
+"out": "7 0 8"
+},
+{
+"in": "4\n9 9 9 9\n3\n9 9 9",
+"out": "8 9 9 0 1"
+},
+{
+"in": "1\n0\n1\n0",
+"out": "0"
+}
+]
+}
+},
+"138": {
+"examples": [
+{
+"input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+"output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]"
+},
+{
+"input": "head = [[1,1],[2,1]]",
+"output": "[[1,1],[2,1]]"
+},
+{
+"input": "head = []",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, the number of nodes.",
+"Then `n` lines `val random_index` (`-1` when random is null), in list order."
+],
+"output": "Print the copied list in the same format as the input.",
+"samples": [
+{
+"in": "5\n7 -1\n13 0\n11 4\n10 2\n1 0",
+"out": "5\n7 -1\n13 0\n11 4\n10 2\n1 0"
+},
+{
+"in": "2\n1 1\n2 1",
+"out": "2\n1 1\n2 1"
+},
+{
+"in": "0",
+"out": "0"
+}
+]
+}
+},
+"287": {
+"examples": [
+{
+"input": "nums = [1,3,4,2,2]",
+"output": "2"
+},
+{
+"input": "nums = [3,1,3,4,2]",
+"output": "3"
+},
+{
+"input": "nums = [3,3,3,3,3]",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 3 4 2 2",
+"out": "2"
+},
+{
+"in": "5\n3 1 3 4 2",
+"out": "3"
+},
+{
+"in": "5\n3 3 3 3 3",
+"out": "3"
+}
+]
+}
+},
+"146": {
+"examples": [
+{
+"input": "[\"LRUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"put\",\"get\",\"get\",\"get\"]\n[[2],[1,1],[2,2],[1],[3,3],[2],[4,4],[1],[3],[4]]",
+"output": "[null,null,null,1,null,-1,null,-1,3,4]"
+},
+{
+"input": "[\"LRUCache\",\"put\",\"put\",\"get\"]\n[[1],[2,1],[2,2],[2]]",
+"output": "[null,null,null,2]"
+}
+],
+"oa": {
+"input": [
+"Line 1: the constructor argument(s) `capacity` (space-separated).",
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "2\n9\nput 1 1\nput 2 2\nget 1\nput 3 3\nget 2\nput 4 4\nget 1\nget 3\nget 4",
+"out": "null\nnull\n1\nnull\n-1\nnull\n-1\n3\n4"
+},
+{
+"in": "1\n3\nput 2 1\nput 2 2\nget 2",
+"out": "null\nnull\n2"
+}
+]
+}
+},
+"226": {
+"examples": [
+{
+"input": "root = [4,2,7,1,3,6,9]",
+"output": "[4,7,2,9,6,3,1]"
+},
+{
+"input": "root = [2,1,3]",
+"output": "[2,3,1]"
+},
+{
+"input": "root = []",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print the resulting tree in level order, space-separated (`null` = missing child; `[]` if empty).",
+"samples": [
+{
+"in": "7\n4 2 7 1 3 6 9",
+"out": "4 7 2 9 6 3 1"
+},
+{
+"in": "3\n2 1 3",
+"out": "2 3 1"
+},
+{
+"in": "0\n",
+"out": "[]"
+}
+]
+}
+},
+"104": {
+"examples": [
+{
+"input": "root = [3,9,20,null,null,15,7]",
+"output": "3"
+},
+{
+"input": "root = [1,null,2]",
+"output": "2"
+},
+{
+"input": "root = []",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "7\n3 9 20 null null 15 7",
+"out": "3"
+},
+{
+"in": "3\n1 null 2",
+"out": "2"
+},
+{
+"in": "0\n",
+"out": "0"
+}
+]
+}
+},
+"100": {
+"examples": [
+{
+"input": "p = [1,2,3], q = [1,2,3]",
+"output": "true"
+},
+{
+"input": "p = [1,2], q = [1,null,2]",
+"output": "false"
+},
+{
+"input": "p = [1,2,1], q = [1,1,2]",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `p` in level order (`null` = missing child).",
+"An integer `n`, then `n` values of tree `q` in level order (`null` = missing child)."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "3\n1 2 3\n3\n1 2 3",
+"out": "true"
+},
+{
+"in": "2\n1 2\n3\n1 null 2",
+"out": "false"
+},
+{
+"in": "3\n1 2 1\n3\n1 1 2",
+"out": "false"
+}
+]
+}
+},
+"572": {
+"examples": [
+{
+"input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+"output": "true"
+},
+{
+"input": "root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]",
+"output": "false"
+},
+{
+"input": "root = [1], subRoot = [1]",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child).",
+"An integer `n`, then `n` values of tree `subRoot` in level order (`null` = missing child)."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "5\n3 4 5 1 2\n3\n4 1 2",
+"out": "true"
+},
+{
+"in": "10\n3 4 5 1 2 null null null null 0\n3\n4 1 2",
+"out": "false"
+},
+{
+"in": "1\n1\n1\n1",
+"out": "true"
+}
+]
+}
+},
+"543": {
+"examples": [
+{
+"input": "root = [1,2,3,4,5]",
+"output": "3"
+},
+{
+"input": "root = [1,2]",
+"output": "1"
+},
+{
+"input": "root = [1,2,null,3,4,5,null,null,6]",
+"output": "4"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 2 3 4 5",
+"out": "3"
+},
+{
+"in": "2\n1 2",
+"out": "1"
+},
+{
+"in": "9\n1 2 null 3 4 5 null null 6",
+"out": "4"
+}
+]
+}
+},
+"110": {
+"examples": [
+{
+"input": "root = [1,2,2,3,3,null,null,4,4]",
+"output": "false"
+},
+{
+"input": "root = [3,9,20,null,null,15,7]",
+"output": "true"
+},
+{
+"input": "root = []",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "9\n1 2 2 3 3 null null 4 4",
+"out": "false"
+},
+{
+"in": "7\n3 9 20 null null 15 7",
+"out": "true"
+},
+{
+"in": "0\n",
+"out": "true"
+}
+]
+}
+},
+"235": {
+"examples": [
+{
+"input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4",
+"output": "2"
+},
+{
+"input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8",
+"output": "6"
+},
+{
+"input": "root = [2,1], p = 2, q = 1",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child).",
+"A single integer `p`.",
+"A single integer `q`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "11\n6 2 8 0 4 7 9 null null 3 5\n2\n4",
+"out": "2"
+},
+{
+"in": "11\n6 2 8 0 4 7 9 null null 3 5\n2\n8",
+"out": "6"
+},
+{
+"in": "2\n2 1\n2\n1",
+"out": "2"
+}
+]
+}
+},
+"102": {
+"examples": [
+{
+"input": "root = [3,9,20,null,null,15,7]",
+"output": "[[3],[9,20],[15,7]]"
+},
+{
+"input": "root = [1]",
+"output": "[[1]]"
+},
+{
+"input": "root = []",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "7\n3 9 20 null null 15 7",
+"out": "3\n3\n9 20\n15 7"
+},
+{
+"in": "1\n1",
+"out": "1\n1"
+},
+{
+"in": "0\n",
+"out": "[]"
+}
+]
+}
+},
+"199": {
+"examples": [
+{
+"input": "root = [1,2,3,null,5,null,4]",
+"output": "[1,3,4]"
+},
+{
+"input": "root = [1,2,3,4]",
+"output": "[1,3,4]"
+},
+{
+"input": "root = []",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "7\n1 2 3 null 5 null 4",
+"out": "1 3 4"
+},
+{
+"in": "4\n1 2 3 4",
+"out": "1 3 4"
+},
+{
+"in": "0\n",
+"out": "[]"
+}
+]
+}
+},
+"1448": {
+"examples": [
+{
+"input": "root = [3,1,4,3,null,1,5]",
+"output": "4"
+},
+{
+"input": "root = [3,3,null,4,2]",
+"output": "3"
+},
+{
+"input": "root = [1]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "7\n3 1 4 3 null 1 5",
+"out": "4"
+},
+{
+"in": "5\n3 3 null 4 2",
+"out": "3"
+},
+{
+"in": "1\n1",
+"out": "1"
+}
+]
+}
+},
+"98": {
+"examples": [
+{
+"input": "root = [5,4,6,null,null,3,7]",
+"output": "false"
+},
+{
+"input": "root = [2,1,3]",
+"output": "true"
+},
+{
+"input": "root = [5,1,4,null,null,3,6]",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child)."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "7\n5 4 6 null null 3 7",
+"out": "false"
+},
+{
+"in": "3\n2 1 3",
+"out": "true"
+},
+{
+"in": "7\n5 1 4 null null 3 6",
+"out": "false"
+}
+]
+}
+},
+"230": {
+"examples": [
+{
+"input": "root = [5,3,6,2,4,null,null,1], k = 3",
+"output": "3"
+},
+{
+"input": "root = [3,1,4,null,2], k = 1",
+"output": "1"
+},
+{
+"input": "root = [3,1,4,null,2], k = 4",
+"output": "4"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then `n` values of tree `root` in level order (`null` = missing child).",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "8\n5 3 6 2 4 null null 1\n3",
+"out": "3"
+},
+{
+"in": "5\n3 1 4 null 2\n1",
+"out": "1"
+},
+{
+"in": "5\n3 1 4 null 2\n4",
+"out": "4"
+}
+]
+}
+},
+"105": {
+"examples": [
+{
+"input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
+"output": "[3,9,20,null,null,15,7]"
+},
+{
+"input": "preorder = [-1], inorder = [-1]",
+"output": "[-1]"
+},
+{
+"input": "preorder = [1,2,3], inorder = [3,2,1]",
+"output": "[1,2,null,3]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `preorder`), then a line with `n` space-separated values of `preorder`.",
+"An integer `n` (length of `inorder`), then a line with `n` space-separated values of `inorder`."
+],
+"output": "Print the resulting tree in level order, space-separated (`null` = missing child; `[]` if empty).",
+"samples": [
+{
+"in": "5\n3 9 20 15 7\n5\n9 3 15 20 7",
+"out": "3 9 20 null null 15 7"
+},
+{
+"in": "1\n-1\n1\n-1",
+"out": "-1"
+},
+{
+"in": "3\n1 2 3\n3\n3 2 1",
+"out": "1 2 null 3"
+}
+]
+}
+},
+"703": {
+"examples": [
+{
+"input": "[\"KthLargest\",\"add\",\"add\",\"add\",\"add\",\"add\"]\n[[3,[4,5,8,2]],[3],[5],[10],[9],[4]]",
+"output": "[null,4,5,5,8,8]"
+},
+{
+"input": "[\"KthLargest\",\"add\",\"add\"]\n[[1,[]],[-3],[-2]]",
+"output": "[null,-3,-2]"
+}
+],
+"oa": {
+"input": [
+"Line 1: the constructor argument(s) `k, nums` (space-separated).",
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "3 4 5 8 2\n5\nadd 3\nadd 5\nadd 10\nadd 9\nadd 4",
+"out": "4\n5\n5\n8\n8"
+},
+{
+"in": "1 \n2\nadd -3\nadd -2",
+"out": "-3\n-2"
+}
+]
+}
+},
+"1046": {
+"examples": [
+{
+"input": "stones = [2,7,4,1,8,1]",
+"output": "1"
+},
+{
+"input": "stones = [1]",
+"output": "1"
+},
+{
+"input": "stones = [2,2]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `stones`), then a line with `n` space-separated values of `stones`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n2 7 4 1 8 1",
+"out": "1"
+},
+{
+"in": "1\n1",
+"out": "1"
+},
+{
+"in": "2\n2 2",
+"out": "0"
+}
+]
+}
+},
+"215": {
+"examples": [
+{
+"input": "nums = [3,2,1,5,6,4], k = 2",
+"output": "5"
+},
+{
+"input": "nums = [3,2,3,1,2,4,5,5,6], k = 4",
+"output": "4"
+},
+{
+"input": "nums = [1], k = 1",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n3 2 1 5 6 4\n2",
+"out": "5"
+},
+{
+"in": "9\n3 2 3 1 2 4 5 5 6\n4",
+"out": "4"
+},
+{
+"in": "1\n1\n1",
+"out": "1"
+}
+]
+}
+},
+"973": {
+"examples": [
+{
+"input": "points = [[3,3],[5,-1],[-2,4]], k = 2",
+"output": "[[-2,4],[3,3]]"
+},
+{
+"input": "points = [[1,3],[-2,2]], k = 1",
+"output": "[[-2,2]]"
+},
+{
+"input": "points = [[0,1],[1,0]], k = 2",
+"output": "[[0,1],[1,0]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `points`), then `r` lines with `c` space-separated values.",
+"A single integer `k`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "3 2\n3 3\n5 -1\n-2 4\n2",
+"out": "2\n-2 4\n3 3"
+},
+{
+"in": "2 2\n1 3\n-2 2\n1",
+"out": "1\n-2 2"
+},
+{
+"in": "2 2\n0 1\n1 0\n2",
+"out": "2\n0 1\n1 0"
+}
+]
+}
+},
+"621": {
+"examples": [
+{
+"input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2",
+"output": "8"
+},
+{
+"input": "tasks = [\"A\",\"C\",\"A\",\"B\",\"D\",\"B\"], n = 1",
+"output": "6"
+},
+{
+"input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 3",
+"output": "10"
+}
+],
+"oa": {
+"input": [
+"An integer `n`, then a line with the `n` characters of `tasks` separated by spaces.",
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\nA A A B B B\n2",
+"out": "8"
+},
+{
+"in": "6\nA C A B D B\n1",
+"out": "6"
+},
+{
+"in": "6\nA A A B B B\n3",
+"out": "10"
+}
+]
+}
+},
+"355": {
+"examples": [
+{
+"input": "[\"Twitter\",\"postTweet\",\"getNewsFeed\",\"follow\",\"postTweet\",\"getNewsFeed\",\"unfollow\",\"getNewsFeed\"]\n[[],[1,5],[1],[1,2],[2,6],[1],[1,2],[1]]",
+"output": "[null,null,[5],null,null,[6,5],null,[5]]"
+},
+{
+"input": "[\"Twitter\",\"postTweet\",\"unfollow\",\"getNewsFeed\"]\n[[],[1,1],[1,1],[1]]",
+"output": "[null,null,null,[1]]"
+}
+],
+"oa": {
+"input": [
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "7\npostTweet 1 5\ngetNewsFeed 1\nfollow 1 2\npostTweet 2 6\ngetNewsFeed 1\nunfollow 1 2\ngetNewsFeed 1",
+"out": "null\n[5]\nnull\nnull\n[6,5]\nnull\n[5]"
+},
+{
+"in": "3\npostTweet 1 1\nunfollow 1 1\ngetNewsFeed 1",
+"out": "null\nnull\n[1]"
+}
+]
+}
+},
+"x-plat": {
+"examples": [
+{
+"input": "arr = [900,940,950,1100,1500,1800], dep = [910,1200,1120,1130,1900,2000]",
+"output": "3"
+},
+{
+"input": "arr = [900,1100,1235], dep = [1000,1200,1240]",
+"output": "1"
+},
+{
+"input": "arr = [1000,1000], dep = [1000,1000]",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `arr`), then a line with `n` space-separated values of `arr`.",
+"An integer `n` (length of `dep`), then a line with `n` space-separated values of `dep`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n900 940 950 1100 1500 1800\n6\n910 1200 1120 1130 1900 2000",
+"out": "3"
+},
+{
+"in": "3\n900 1100 1235\n3\n1000 1200 1240",
+"out": "1"
+},
+{
+"in": "2\n1000 1000\n2\n1000 1000",
+"out": "2"
+}
+]
+}
+},
+"56": {
+"examples": [
+{
+"input": "intervals = [[1,3],[8,10],[2,6],[15,18]]",
+"output": "[[1,6],[8,10],[15,18]]"
+},
+{
+"input": "intervals = [[1,4],[4,5]]",
+"output": "[[1,5]]"
+},
+{
+"input": "intervals = [[1,4],[2,3]]",
+"output": "[[1,4]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `intervals`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "4 2\n1 3\n8 10\n2 6\n15 18",
+"out": "3\n1 6\n8 10\n15 18"
+},
+{
+"in": "2 2\n1 4\n4 5",
+"out": "1\n1 5"
+},
+{
+"in": "2 2\n1 4\n2 3",
+"out": "1\n1 4"
+}
+]
+}
+},
+"252": {
+"examples": [
+{
+"input": "intervals = [[0,30],[5,10],[15,20]]",
+"output": "false"
+},
+{
+"input": "intervals = [[7,10],[2,4]]",
+"output": "true"
+},
+{
+"input": "intervals = [[1,5],[5,8]]",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `intervals`), then `r` lines with `c` space-separated values."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "3 2\n0 30\n5 10\n15 20",
+"out": "false"
+},
+{
+"in": "2 2\n7 10\n2 4",
+"out": "true"
+},
+{
+"in": "2 2\n1 5\n5 8",
+"out": "true"
+}
+]
+}
+},
+"57": {
+"examples": [
+{
+"input": "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
+"output": "[[1,2],[3,10],[12,16]]"
+},
+{
+"input": "intervals = [[1,3],[6,9]], newInterval = [2,5]",
+"output": "[[1,5],[6,9]]"
+},
+{
+"input": "intervals = [], newInterval = [5,7]",
+"output": "[[5,7]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `intervals`), then `r` lines with `c` space-separated values.",
+"An integer `n` (length of `newInterval`), then a line with `n` space-separated values of `newInterval`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "5 2\n1 2\n3 5\n6 7\n8 10\n12 16\n2\n4 8",
+"out": "3\n1 2\n3 10\n12 16"
+},
+{
+"in": "2 2\n1 3\n6 9\n2\n2 5",
+"out": "2\n1 5\n6 9"
+},
+{
+"in": "0\n\n2\n5 7",
+"out": "1\n5 7"
+}
+]
+}
+},
+"435": {
+"examples": [
+{
+"input": "intervals = [[1,2],[2,3],[3,4],[1,3]]",
+"output": "1"
+},
+{
+"input": "intervals = [[1,2],[1,2],[1,2]]",
+"output": "2"
+},
+{
+"input": "intervals = [[1,100],[11,22],[1,11],[2,12]]",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `intervals`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "4 2\n1 2\n2 3\n3 4\n1 3",
+"out": "1"
+},
+{
+"in": "3 2\n1 2\n1 2\n1 2",
+"out": "2"
+},
+{
+"in": "4 2\n1 100\n11 22\n1 11\n2 12",
+"out": "2"
+}
+]
+}
+},
+"253": {
+"examples": [
+{
+"input": "intervals = [[0,30],[5,10],[15,20]]",
+"output": "2"
+},
+{
+"input": "intervals = [[7,10],[2,4]]",
+"output": "1"
+},
+{
+"input": "intervals = [[1,5],[5,10]]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `intervals`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3 2\n0 30\n5 10\n15 20",
+"out": "2"
+},
+{
+"in": "2 2\n7 10\n2 4",
+"out": "1"
+},
+{
+"in": "2 2\n1 5\n5 10",
+"out": "1"
+}
+]
+}
+},
+"x-2nd": {
+"examples": [
+{
+"input": "arr = [12,35,1,10,34,1]",
+"output": "34"
+},
+{
+"input": "arr = [10,5,10]",
+"output": "5"
+},
+{
+"input": "arr = [10,10]",
+"output": "-1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `arr`), then a line with `n` space-separated values of `arr`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6\n12 35 1 10 34 1",
+"out": "34"
+},
+{
+"in": "3\n10 5 10",
+"out": "5"
+},
+{
+"in": "2\n10 10",
+"out": "-1"
+}
+]
+}
+},
+"x-kdig": {
+"examples": [
+{
+"input": "nums = [102,90,14], k = 2",
+"output": "341"
+},
+{
+"input": "nums = [123,45], k = 1",
+"output": "366"
+},
+{
+"input": "nums = [9,99], k = 3",
+"output": "108"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n102 90 14\n2",
+"out": "341"
+},
+{
+"in": "2\n123 45\n1",
+"out": "366"
+},
+{
+"in": "2\n9 99\n3",
+"out": "108"
+}
+]
+}
+},
+"53": {
+"examples": [
+{
+"input": "nums = [-2,1,-3,4,-1,2,1,-5,4]",
+"output": "6"
+},
+{
+"input": "nums = [-3,-2,-5,-1]",
+"output": "-1"
+},
+{
+"input": "nums = [5,4,-1,7,8]",
+"output": "23"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "9\n-2 1 -3 4 -1 2 1 -5 4",
+"out": "6"
+},
+{
+"in": "4\n-3 -2 -5 -1",
+"out": "-1"
+},
+{
+"in": "5\n5 4 -1 7 8",
+"out": "23"
+}
+]
+}
+},
+"55": {
+"examples": [
+{
+"input": "nums = [3,2,1,0,4]",
+"output": "false"
+},
+{
+"input": "nums = [2,3,1,1,4]",
+"output": "true"
+},
+{
+"input": "nums = [0]",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "5\n3 2 1 0 4",
+"out": "false"
+},
+{
+"in": "5\n2 3 1 1 4",
+"out": "true"
+},
+{
+"in": "1\n0",
+"out": "true"
+}
+]
+}
+},
+"45": {
+"examples": [
+{
+"input": "nums = [2,3,1,1,4]",
+"output": "2"
+},
+{
+"input": "nums = [2,3,0,1,4]",
+"output": "2"
+},
+{
+"input": "nums = [0]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n2 3 1 1 4",
+"out": "2"
+},
+{
+"in": "5\n2 3 0 1 4",
+"out": "2"
+},
+{
+"in": "1\n0",
+"out": "0"
+}
+]
+}
+},
+"763": {
+"examples": [
+{
+"input": "s = \"ababcbacadefegdehijhklij\"",
+"output": "[9,7,8]"
+},
+{
+"input": "s = \"eccbbbbdec\"",
+"output": "[10]"
+},
+{
+"input": "s = \"abc\"",
+"output": "[1,1,1]"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "ababcbacadefegdehijhklij",
+"out": "9 7 8"
+},
+{
+"in": "eccbbbbdec",
+"out": "10"
+},
+{
+"in": "abc",
+"out": "1 1 1"
+}
+]
+}
+},
+"846": {
+"examples": [
+{
+"input": "hand = [1,2,3,6,2,3,4,7,8], groupSize = 3",
+"output": "true"
+},
+{
+"input": "hand = [1,2,3,4,5], groupSize = 4",
+"output": "false"
+},
+{
+"input": "hand = [1,1,2,2,3,3], groupSize = 3",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `hand`), then a line with `n` space-separated values of `hand`.",
+"A single integer `groupSize`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "9\n1 2 3 6 2 3 4 7 8\n3",
+"out": "true"
+},
+{
+"in": "5\n1 2 3 4 5\n4",
+"out": "false"
+},
+{
+"in": "6\n1 1 2 2 3 3\n3",
+"out": "true"
+}
+]
+}
+},
+"134": {
+"examples": [
+{
+"input": "gas = [1,2,3,4,5], cost = [3,4,5,1,2]",
+"output": "3"
+},
+{
+"input": "gas = [2,3,4], cost = [3,4,3]",
+"output": "-1"
+},
+{
+"input": "gas = [5], cost = [4]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `gas`), then a line with `n` space-separated values of `gas`.",
+"An integer `n` (length of `cost`), then a line with `n` space-separated values of `cost`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 2 3 4 5\n5\n3 4 5 1 2",
+"out": "3"
+},
+{
+"in": "3\n2 3 4\n3\n3 4 3",
+"out": "-1"
+},
+{
+"in": "1\n5\n1\n4",
+"out": "0"
+}
+]
+}
+},
+"1899": {
+"examples": [
+{
+"input": "triplets = [[2,5,3],[1,8,4],[1,7,5]], target = [2,7,5]",
+"output": "true"
+},
+{
+"input": "triplets = [[3,4,5],[4,5,6]], target = [3,2,5]",
+"output": "false"
+},
+{
+"input": "triplets = [[2,5,3],[2,3,4],[1,2,5],[5,2,3]], target = [5,5,5]",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `triplets`), then `r` lines with `c` space-separated values.",
+"An integer `n` (length of `target`), then a line with `n` space-separated values of `target`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "3 3\n2 5 3\n1 8 4\n1 7 5\n3\n2 7 5",
+"out": "true"
+},
+{
+"in": "2 3\n3 4 5\n4 5 6\n3\n3 2 5",
+"out": "false"
+},
+{
+"in": "4 3\n2 5 3\n2 3 4\n1 2 5\n5 2 3\n3\n5 5 5",
+"out": "true"
+}
+]
+}
+},
+"678": {
+"examples": [
+{
+"input": "s = \"(*))\"",
+"output": "true"
+},
+{
+"input": "s = \"(*()\"",
+"output": "true"
+},
+{
+"input": "s = \")(\"",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "(*))",
+"out": "true"
+},
+{
+"in": "(*()",
+"out": "true"
+},
+{
+"in": ")(",
+"out": "false"
+}
+]
+}
+},
+"78": {
+"examples": [
+{
+"input": "nums = [1,2,3]",
+"output": "[[1,2,3],[1,2],[1,3],[1],[2,3],[2],[3],[]]"
+},
+{
+"input": "nums = [0]",
+"output": "[[0],[]]"
+},
+{
+"input": "nums = []",
+"output": "[[]]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "3\n1 2 3",
+"out": "8\n1 2 3\n1 2\n1 3\n1\n2 3\n2\n3\n"
+},
+{
+"in": "1\n0",
+"out": "2\n0\n"
+},
+{
+"in": "0\n",
+"out": "1\n"
+}
+]
+}
+},
+"46": {
+"examples": [
+{
+"input": "nums = [1,2,3]",
+"output": "[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]"
+},
+{
+"input": "nums = [0,1]",
+"output": "[[0,1],[1,0]]"
+},
+{
+"input": "nums = [1]",
+"output": "[[1]]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "3\n1 2 3",
+"out": "6\n1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1"
+},
+{
+"in": "2\n0 1",
+"out": "2\n0 1\n1 0"
+},
+{
+"in": "1\n1",
+"out": "1\n1"
+}
+]
+}
+},
+"39": {
+"examples": [
+{
+"input": "candidates = [2,3,6,7], target = 7",
+"output": "[[2,2,3],[7]]"
+},
+{
+"input": "candidates = [2,3,5], target = 8",
+"output": "[[2,2,2,2],[2,3,3],[3,5]]"
+},
+{
+"input": "candidates = [2], target = 1",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `candidates`), then a line with `n` space-separated values of `candidates`.",
+"A single integer `target`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "4\n2 3 6 7\n7",
+"out": "2\n2 2 3\n7"
+},
+{
+"in": "3\n2 3 5\n8",
+"out": "3\n2 2 2 2\n2 3 3\n3 5"
+},
+{
+"in": "1\n2\n1",
+"out": "[]"
+}
+]
+}
+},
+"17": {
+"examples": [
+{
+"input": "digits = \"23\"",
+"output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]"
+},
+{
+"input": "digits = \"\"",
+"output": "[]"
+},
+{
+"input": "digits = \"7\"",
+"output": "[\"p\",\"q\",\"r\",\"s\"]"
+}
+],
+"oa": {
+"input": [
+"A string `digits` on one line."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "23",
+"out": "ad ae af bd be bf cd ce cf"
+},
+{
+"in": "",
+"out": "[]"
+},
+{
+"in": "7",
+"out": "p q r s"
+}
+]
+}
+},
+"90": {
+"examples": [
+{
+"input": "nums = [1,2,2]",
+"output": "[[1,2,2],[1,2],[1],[2,2],[2],[]]"
+},
+{
+"input": "nums = [0]",
+"output": "[[0],[]]"
+},
+{
+"input": "nums = [4,4,4,1,4]",
+"output": "[[1,4,4,4,4],[1,4,4,4],[1,4,4],[1,4],[1],[4,4,4,4],[4,4,4],[4,4],[4],[]]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "3\n1 2 2",
+"out": "6\n1 2 2\n1 2\n1\n2 2\n2\n"
+},
+{
+"in": "1\n0",
+"out": "2\n0\n"
+},
+{
+"in": "5\n4 4 4 1 4",
+"out": "10\n1 4 4 4 4\n1 4 4 4\n1 4 4\n1 4\n1\n4 4 4 4\n4 4 4\n4 4\n4\n"
+}
+]
+}
+},
+"40": {
+"examples": [
+{
+"input": "candidates = [10,1,2,7,6,1,5], target = 8",
+"output": "[[1,1,6],[1,2,5],[1,7],[2,6]]"
+},
+{
+"input": "candidates = [2,5,2,1,2], target = 5",
+"output": "[[1,2,2],[5]]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `candidates`), then a line with `n` space-separated values of `candidates`.",
+"A single integer `target`."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "7\n10 1 2 7 6 1 5\n8",
+"out": "4\n1 1 6\n1 2 5\n1 7\n2 6"
+},
+{
+"in": "5\n2 5 2 1 2\n5",
+"out": "2\n1 2 2\n5"
+}
+]
+}
+},
+"79": {
+"examples": [
+{
+"input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"SEE\"",
+"output": "true"
+},
+{
+"input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCB\"",
+"output": "false"
+},
+{
+"input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `board`), then `r` lines with `c` space-separated values.",
+"A string `word` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "3 4\nA B C E\nS F C S\nA D E E\nSEE",
+"out": "true"
+},
+{
+"in": "3 4\nA B C E\nS F C S\nA D E E\nABCB",
+"out": "false"
+},
+{
+"in": "3 4\nA B C E\nS F C S\nA D E E\nABCCED",
+"out": "true"
+}
+]
+}
+},
+"131": {
+"examples": [
+{
+"input": "s = \"aab\"",
+"output": "[[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]"
+},
+{
+"input": "s = \"a\"",
+"output": "[[\"a\"]]"
+},
+{
+"input": "s = \"efe\"",
+"output": "[[\"e\",\"f\",\"e\"],[\"efe\"]]"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "aab",
+"out": "2\na a b\naa b"
+},
+{
+"in": "a",
+"out": "1\na"
+},
+{
+"in": "efe",
+"out": "2\ne f e\nefe"
+}
+]
+}
+},
+"208": {
+"examples": [
+{
+"input": "[\"Trie\",\"insert\",\"search\",\"search\",\"startsWith\",\"insert\",\"search\"]\n[[],[\"apple\"],[\"apple\"],[\"app\"],[\"app\"],[\"app\"],[\"app\"]]",
+"output": "[null,null,true,false,true,null,true]"
+},
+{
+"input": "[\"Trie\",\"insert\",\"startsWith\",\"search\"]\n[[],[\"a\"],[\"b\"],[\"a\"]]",
+"output": "[null,null,false,true]"
+}
+],
+"oa": {
+"input": [
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "6\ninsert apple\nsearch apple\nsearch app\nstartsWith app\ninsert app\nsearch app",
+"out": "null\ntrue\nfalse\ntrue\nnull\ntrue"
+},
+{
+"in": "3\ninsert a\nstartsWith b\nsearch a",
+"out": "null\nfalse\ntrue"
+}
+]
+}
+},
+"211": {
+"examples": [
+{
+"input": "[\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"]\n[[],[\"bad\"],[\"dad\"],[\"mad\"],[\"pad\"],[\"bad\"],[\".ad\"],[\"b..\"]]",
+"output": "[null,null,null,null,false,true,true,true]"
+},
+{
+"input": "[\"WordDictionary\",\"addWord\",\"search\",\"search\"]\n[[],[\"a\"],[\".\"],[\"..\"]]",
+"output": "[null,null,true,false]"
+},
+{
+"input": "[\"WordDictionary\",\"addWord\",\"addWord\",\"search\"]\n[[],[\"ab\"],[\"cd\"],[\".d\"]]",
+"output": "[null,null,null,true]"
+}
+],
+"oa": {
+"input": [
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "7\naddWord bad\naddWord dad\naddWord mad\nsearch pad\nsearch bad\nsearch .ad\nsearch b..",
+"out": "null\nnull\nnull\nfalse\ntrue\ntrue\ntrue"
+},
+{
+"in": "3\naddWord a\nsearch .\nsearch ..",
+"out": "null\ntrue\nfalse"
+},
+{
+"in": "3\naddWord ab\naddWord cd\nsearch .d",
+"out": "null\nnull\ntrue"
+}
+]
+}
+},
+"200": {
+"examples": [
+{
+"input": "grid = [[\"1\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"0\",\"1\"],[\"0\",\"0\",\"1\",\"1\"]]",
+"output": "2"
+},
+{
+"input": "grid = [[\"1\",\"1\",\"1\"],[\"0\",\"1\",\"0\"],[\"1\",\"1\",\"1\"]]",
+"output": "1"
+},
+{
+"input": "grid = [[\"0\"]]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `grid`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3 4\n1 1 0 0\n1 0 0 1\n0 0 1 1",
+"out": "2"
+},
+{
+"in": "3 3\n1 1 1\n0 1 0\n1 1 1",
+"out": "1"
+},
+{
+"in": "1 1\n0",
+"out": "0"
+}
+]
+}
+},
+"695": {
+"examples": [
+{
+"input": "grid = [[0,1,1],[1,1,0],[0,0,1]]",
+"output": "4"
+},
+{
+"input": "grid = [[0,0,0]]",
+"output": "0"
+},
+{
+"input": "grid = [[1,1],[1,0]]",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `grid`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3 3\n0 1 1\n1 1 0\n0 0 1",
+"out": "4"
+},
+{
+"in": "1 3\n0 0 0",
+"out": "0"
+},
+{
+"in": "2 2\n1 1\n1 0",
+"out": "3"
+}
+]
+}
+},
+"133": {
+"examples": [
+{
+"input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+"output": "[[2,4],[1,3],[2,4],[1,3]]"
+},
+{
+"input": "adjList = [[]]",
+"output": "[[]]"
+},
+{
+"input": "adjList = []",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (nodes are numbered 1..n).",
+"Then `n` lines: line `i` starts with `k`, followed by the `k` neighbours of node `i`."
+],
+"output": "Print the cloned graph in the same format as the input.",
+"samples": [
+{
+"in": "4\n2 2 4\n2 1 3\n2 2 4\n2 1 3",
+"out": "4\n2 2 4\n2 1 3\n2 2 4\n2 1 3"
+},
+{
+"in": "1\n0",
+"out": "1\n0"
+},
+{
+"in": "0",
+"out": "0"
+}
+]
+}
+},
+"994": {
+"examples": [
+{
+"input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+"output": "4"
+},
+{
+"input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",
+"output": "-1"
+},
+{
+"input": "grid = [[0,2]]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `grid`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3 3\n2 1 1\n1 1 0\n0 1 1",
+"out": "4"
+},
+{
+"in": "3 3\n2 1 1\n0 1 1\n1 0 1",
+"out": "-1"
+},
+{
+"in": "1 2\n0 2",
+"out": "0"
+}
+]
+}
+},
+"286": {
+"examples": [
+{
+"input": "rooms = [[2147483647,-1,0,2147483647],[2147483647,2147483647,2147483647,-1],[2147483647,-1,2147483647,-1],[0,-1,2147483647,2147483647]]",
+"output": "[[3,-1,0,1],[2,2,1,-1],[1,-1,2,-1],[0,-1,3,4]]"
+},
+{
+"input": "rooms = [[-1]]",
+"output": "[[-1]]"
+},
+{
+"input": "rooms = [[0,2147483647,2147483647]]",
+"output": "[[0,1,2]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `rooms`), then `r` lines with `c` space-separated values."
+],
+"output": "Modify in place, then print the resulting grid: print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "4 4\n2147483647 -1 0 2147483647\n2147483647 2147483647 2147483647 -1\n2147483647 -1 2147483647 -1\n0 -1 2147483647 2147483647",
+"out": "4\n3 -1 0 1\n2 2 1 -1\n1 -1 2 -1\n0 -1 3 4"
+},
+{
+"in": "1 1\n-1",
+"out": "1\n-1"
+},
+{
+"in": "1 3\n0 2147483647 2147483647",
+"out": "1\n0 1 2"
+}
+]
+}
+},
+"130": {
+"examples": [
+{
+"input": "board = [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],[\"X\",\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]",
+"output": "[[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]"
+},
+{
+"input": "board = [[\"X\"]]",
+"output": "[[\"X\"]]"
+},
+{
+"input": "board = [[\"O\",\"O\"],[\"O\",\"O\"]]",
+"output": "[[\"O\",\"O\"],[\"O\",\"O\"]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `board`), then `r` lines with `c` space-separated values."
+],
+"output": "Modify in place, then print the resulting grid: print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "4 4\nX X X X\nX O O X\nX X O X\nX O X X",
+"out": "4\nX X X X\nX X X X\nX X X X\nX O X X"
+},
+{
+"in": "1 1\nX",
+"out": "1\nX"
+},
+{
+"in": "2 2\nO O\nO O",
+"out": "2\nO O\nO O"
+}
+]
+}
+},
+"417": {
+"examples": [
+{
+"input": "heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]",
+"output": "[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]"
+},
+{
+"input": "heights = [[1]]",
+"output": "[[0,0]]"
+},
+{
+"input": "heights = [[2,1],[1,2]]",
+"output": "[[0,0],[0,1],[1,0],[1,1]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `heights`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "5 5\n1 2 2 3 5\n3 2 3 4 4\n2 4 5 3 1\n6 7 1 4 5\n5 1 1 2 4",
+"out": "7\n0 4\n1 3\n1 4\n2 2\n3 0\n3 1\n4 0"
+},
+{
+"in": "1 1\n1",
+"out": "1\n0 0"
+},
+{
+"in": "2 2\n2 1\n1 2",
+"out": "4\n0 0\n0 1\n1 0\n1 1"
+}
+]
+}
+},
+"323": {
+"examples": [
+{
+"input": "n = 5, edges = [[0,1],[1,2],[3,4]]",
+"output": "2"
+},
+{
+"input": "n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]",
+"output": "1"
+},
+{
+"input": "n = 3, edges = []",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`.",
+"Two integers `r c` (rows and columns of `edges`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n3 2\n0 1\n1 2\n3 4",
+"out": "2"
+},
+{
+"in": "5\n4 2\n0 1\n1 2\n2 3\n3 4",
+"out": "1"
+},
+{
+"in": "3\n0\n",
+"out": "3"
+}
+]
+}
+},
+"261": {
+"examples": [
+{
+"input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+"output": "true"
+},
+{
+"input": "n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]",
+"output": "false"
+},
+{
+"input": "n = 4, edges = [[0,1],[2,3]]",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`.",
+"Two integers `r c` (rows and columns of `edges`), then `r` lines with `c` space-separated values."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "5\n4 2\n0 1\n0 2\n0 3\n1 4",
+"out": "true"
+},
+{
+"in": "5\n5 2\n0 1\n1 2\n2 3\n1 3\n1 4",
+"out": "false"
+},
+{
+"in": "4\n2 2\n0 1\n2 3",
+"out": "false"
+}
+]
+}
+},
+"207": {
+"examples": [
+{
+"input": "numCourses = 4, prerequisites = [[1,0],[2,1],[3,2],[1,3]]",
+"output": "false"
+},
+{
+"input": "numCourses = 2, prerequisites = [[1,0]]",
+"output": "true"
+},
+{
+"input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A single integer `numCourses`.",
+"Two integers `r c` (rows and columns of `prerequisites`), then `r` lines with `c` space-separated values."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "4\n4 2\n1 0\n2 1\n3 2\n1 3",
+"out": "false"
+},
+{
+"in": "2\n1 2\n1 0",
+"out": "true"
+},
+{
+"in": "2\n2 2\n1 0\n0 1",
+"out": "false"
+}
+]
+}
+},
+"210": {
+"examples": [
+{
+"input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+"output": "[0,1,2,3]"
+},
+{
+"input": "numCourses = 2, prerequisites = [[1,0]]",
+"output": "[0,1]"
+},
+{
+"input": "numCourses = 2, prerequisites = [[0,1],[1,0]]",
+"output": "[]"
+}
+],
+"oa": {
+"input": [
+"A single integer `numCourses`.",
+"Two integers `r c` (rows and columns of `prerequisites`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "4\n4 2\n1 0\n2 0\n3 1\n3 2",
+"out": "0 1 2 3"
+},
+{
+"in": "2\n1 2\n1 0",
+"out": "0 1"
+},
+{
+"in": "2\n2 2\n0 1\n1 0",
+"out": "[]"
+}
+]
+}
+},
+"684": {
+"examples": [
+{
+"input": "edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]",
+"output": "[1,4]"
+},
+{
+"input": "edges = [[1,2],[1,3],[2,3]]",
+"output": "[2,3]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `edges`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "5 2\n1 2\n2 3\n3 4\n1 4\n1 5",
+"out": "1 4"
+},
+{
+"in": "3 2\n1 2\n1 3\n2 3",
+"out": "2 3"
+}
+]
+}
+},
+"743": {
+"examples": [
+{
+"input": "times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2",
+"output": "2"
+},
+{
+"input": "times = [[1,2,1]], n = 2, k = 2",
+"output": "-1"
+},
+{
+"input": "times = [[1,2,4],[1,3,1],[3,2,1]], n = 3, k = 1",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `times`), then `r` lines with `c` space-separated values.",
+"A single integer `n`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3 3\n2 1 1\n2 3 1\n3 4 1\n4\n2",
+"out": "2"
+},
+{
+"in": "1 3\n1 2 1\n2\n2",
+"out": "-1"
+},
+{
+"in": "3 3\n1 2 4\n1 3 1\n3 2 1\n3\n1",
+"out": "2"
+}
+]
+}
+},
+"1584": {
+"examples": [
+{
+"input": "points = [[0,0],[2,2],[3,10],[5,2],[7,0]]",
+"output": "20"
+},
+{
+"input": "points = [[3,12],[-2,5],[-4,1]]",
+"output": "18"
+},
+{
+"input": "points = [[0,0]]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `points`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5 2\n0 0\n2 2\n3 10\n5 2\n7 0",
+"out": "20"
+},
+{
+"in": "3 2\n3 12\n-2 5\n-4 1",
+"out": "18"
+},
+{
+"in": "1 2\n0 0",
+"out": "0"
+}
+]
+}
+},
+"787": {
+"examples": [
+{
+"input": "n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1",
+"output": "700"
+},
+{
+"input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 0",
+"output": "500"
+},
+{
+"input": "n = 3, flights = [[0,1,100],[1,2,100],[0,2,500]], src = 0, dst = 2, k = 1",
+"output": "200"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`.",
+"Two integers `r c` (rows and columns of `flights`), then `r` lines with `c` space-separated values.",
+"A single integer `src`.",
+"A single integer `dst`.",
+"A single integer `k`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "4\n5 3\n0 1 100\n1 2 100\n2 0 100\n1 3 600\n2 3 200\n0\n3\n1",
+"out": "700"
+},
+{
+"in": "3\n3 3\n0 1 100\n1 2 100\n0 2 500\n0\n2\n0",
+"out": "500"
+},
+{
+"in": "3\n3 3\n0 1 100\n1 2 100\n0 2 500\n0\n2\n1",
+"out": "200"
+}
+]
+}
+},
+"70": {
+"examples": [
+{
+"input": "n = 6",
+"output": "13"
+},
+{
+"input": "n = 1",
+"output": "1"
+},
+{
+"input": "n = 2",
+"output": "2"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "6",
+"out": "13"
+},
+{
+"in": "1",
+"out": "1"
+},
+{
+"in": "2",
+"out": "2"
+}
+]
+}
+},
+"198": {
+"examples": [
+{
+"input": "nums = [2,7,9,3,1]",
+"output": "12"
+},
+{
+"input": "nums = [1,2,3,1]",
+"output": "4"
+},
+{
+"input": "nums = [2,1,1,2]",
+"output": "4"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n2 7 9 3 1",
+"out": "12"
+},
+{
+"in": "4\n1 2 3 1",
+"out": "4"
+},
+{
+"in": "4\n2 1 1 2",
+"out": "4"
+}
+]
+}
+},
+"322": {
+"examples": [
+{
+"input": "coins = [1,3,4], amount = 6",
+"output": "2"
+},
+{
+"input": "coins = [1,2,5], amount = 11",
+"output": "3"
+},
+{
+"input": "coins = [2], amount = 3",
+"output": "-1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `coins`), then a line with `n` space-separated values of `coins`.",
+"A single integer `amount`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n1 3 4\n6",
+"out": "2"
+},
+{
+"in": "3\n1 2 5\n11",
+"out": "3"
+},
+{
+"in": "1\n2\n3",
+"out": "-1"
+}
+]
+}
+},
+"152": {
+"examples": [
+{
+"input": "nums = [-2,3,-4]",
+"output": "24"
+},
+{
+"input": "nums = [2,3,-2,4]",
+"output": "6"
+},
+{
+"input": "nums = [-2,0,-1]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n-2 3 -4",
+"out": "24"
+},
+{
+"in": "4\n2 3 -2 4",
+"out": "6"
+},
+{
+"in": "3\n-2 0 -1",
+"out": "0"
+}
+]
+}
+},
+"746": {
+"examples": [
+{
+"input": "cost = [1,100,1,1,1,100,1,1,100,1]",
+"output": "6"
+},
+{
+"input": "cost = [10,15,20]",
+"output": "15"
+},
+{
+"input": "cost = [0,0]",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `cost`), then a line with `n` space-separated values of `cost`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "10\n1 100 1 1 1 100 1 1 100 1",
+"out": "6"
+},
+{
+"in": "3\n10 15 20",
+"out": "15"
+},
+{
+"in": "2\n0 0",
+"out": "0"
+}
+]
+}
+},
+"213": {
+"examples": [
+{
+"input": "nums = [2,3,2]",
+"output": "3"
+},
+{
+"input": "nums = [1,2,3,1]",
+"output": "4"
+},
+{
+"input": "nums = [1,2,3]",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n2 3 2",
+"out": "3"
+},
+{
+"in": "4\n1 2 3 1",
+"out": "4"
+},
+{
+"in": "3\n1 2 3",
+"out": "3"
+}
+]
+}
+},
+"300": {
+"examples": [
+{
+"input": "nums = [10,9,2,5,3,7,101,18]",
+"output": "4"
+},
+{
+"input": "nums = [0,1,0,3,2,3]",
+"output": "4"
+},
+{
+"input": "nums = [7,7,7,7]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "8\n10 9 2 5 3 7 101 18",
+"out": "4"
+},
+{
+"in": "6\n0 1 0 3 2 3",
+"out": "4"
+},
+{
+"in": "4\n7 7 7 7",
+"out": "1"
+}
+]
+}
+},
+"139": {
+"examples": [
+{
+"input": "s = \"applepenapple\", wordDict = [\"apple\",\"pen\"]",
+"output": "true"
+},
+{
+"input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+"output": "true"
+},
+{
+"input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line.",
+"An integer `n`, then `n` lines, each holding one string of `wordDict`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "applepenapple\n2\napple\npen",
+"out": "true"
+},
+{
+"in": "leetcode\n2\nleet\ncode",
+"out": "true"
+},
+{
+"in": "catsandog\n5\ncats\ndog\nsand\nand\ncat",
+"out": "false"
+}
+]
+}
+},
+"5": {
+"examples": [
+{
+"input": "s = \"cbbd\"",
+"output": "\"bb\""
+},
+{
+"input": "s = \"babad\"",
+"output": "\"bab\""
+},
+{
+"input": "s = \"a\"",
+"output": "\"a\""
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "cbbd",
+"out": "bb"
+},
+{
+"in": "babad",
+"out": "bab"
+},
+{
+"in": "a",
+"out": "a"
+}
+]
+}
+},
+"647": {
+"examples": [
+{
+"input": "s = \"aaa\"",
+"output": "6"
+},
+{
+"input": "s = \"abc\"",
+"output": "3"
+},
+{
+"input": "s = \"abba\"",
+"output": "6"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "aaa",
+"out": "6"
+},
+{
+"in": "abc",
+"out": "3"
+},
+{
+"in": "abba",
+"out": "6"
+}
+]
+}
+},
+"91": {
+"examples": [
+{
+"input": "s = \"226\"",
+"output": "3"
+},
+{
+"input": "s = \"12\"",
+"output": "2"
+},
+{
+"input": "s = \"06\"",
+"output": "0"
+}
+],
+"oa": {
+"input": [
+"A string `s` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "226",
+"out": "3"
+},
+{
+"in": "12",
+"out": "2"
+},
+{
+"in": "06",
+"out": "0"
+}
+]
+}
+},
+"416": {
+"examples": [
+{
+"input": "nums = [1,5,11,5]",
+"output": "true"
+},
+{
+"input": "nums = [1,2,3,5]",
+"output": "false"
+},
+{
+"input": "nums = [2,2]",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "4\n1 5 11 5",
+"out": "true"
+},
+{
+"in": "4\n1 2 3 5",
+"out": "false"
+},
+{
+"in": "2\n2 2",
+"out": "true"
+}
+]
+}
+},
+"62": {
+"examples": [
+{
+"input": "m = 3, n = 4",
+"output": "10"
+},
+{
+"input": "m = 3, n = 7",
+"output": "28"
+},
+{
+"input": "m = 1, n = 1",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A single integer `m`.",
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n4",
+"out": "10"
+},
+{
+"in": "3\n7",
+"out": "28"
+},
+{
+"in": "1\n1",
+"out": "1"
+}
+]
+}
+},
+"1143": {
+"examples": [
+{
+"input": "text1 = \"abcde\", text2 = \"ace\"",
+"output": "3"
+},
+{
+"input": "text1 = \"abc\", text2 = \"def\"",
+"output": "0"
+},
+{
+"input": "text1 = \"bsbininm\", text2 = \"jmjkbkjkv\"",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A string `text1` on one line.",
+"A string `text2` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "abcde\nace",
+"out": "3"
+},
+{
+"in": "abc\ndef",
+"out": "0"
+},
+{
+"in": "bsbininm\njmjkbkjkv",
+"out": "1"
+}
+]
+}
+},
+"518": {
+"examples": [
+{
+"input": "amount = 5, coins = [1,2,5]",
+"output": "4"
+},
+{
+"input": "amount = 3, coins = [2]",
+"output": "0"
+},
+{
+"input": "amount = 10, coins = [10]",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A single integer `amount`.",
+"An integer `n` (length of `coins`), then a line with `n` space-separated values of `coins`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n3\n1 2 5",
+"out": "4"
+},
+{
+"in": "3\n1\n2",
+"out": "0"
+},
+{
+"in": "10\n1\n10",
+"out": "1"
+}
+]
+}
+},
+"494": {
+"examples": [
+{
+"input": "nums = [1,1,1,1,1], target = 3",
+"output": "5"
+},
+{
+"input": "nums = [1], target = 1",
+"output": "1"
+},
+{
+"input": "nums = [0,0,1], target = 1",
+"output": "4"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `nums`), then a line with `n` space-separated values of `nums`.",
+"A single integer `target`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 1 1 1 1\n3",
+"out": "5"
+},
+{
+"in": "1\n1\n1",
+"out": "1"
+},
+{
+"in": "3\n0 0 1\n1",
+"out": "4"
+}
+]
+}
+},
+"309": {
+"examples": [
+{
+"input": "prices = [1,2,3,0,2]",
+"output": "3"
+},
+{
+"input": "prices = [1]",
+"output": "0"
+},
+{
+"input": "prices = [2,1,4]",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `prices`), then a line with `n` space-separated values of `prices`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5\n1 2 3 0 2",
+"out": "3"
+},
+{
+"in": "1\n1",
+"out": "0"
+},
+{
+"in": "3\n2 1 4",
+"out": "3"
+}
+]
+}
+},
+"97": {
+"examples": [
+{
+"input": "s1 = \"ab\", s2 = \"cd\", s3 = \"acbd\"",
+"output": "true"
+},
+{
+"input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
+"output": "true"
+},
+{
+"input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\"",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A string `s1` on one line.",
+"A string `s2` on one line.",
+"A string `s3` on one line."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "ab\ncd\nacbd",
+"out": "true"
+},
+{
+"in": "aabcc\ndbbca\naadbbcbcac",
+"out": "true"
+},
+{
+"in": "aabcc\ndbbca\naadbbbaccc",
+"out": "false"
+}
+]
+}
+},
+"72": {
+"examples": [
+{
+"input": "word1 = \"horse\", word2 = \"ros\"",
+"output": "3"
+},
+{
+"input": "word1 = \"intention\", word2 = \"execution\"",
+"output": "5"
+},
+{
+"input": "word1 = \"\", word2 = \"abc\"",
+"output": "3"
+}
+],
+"oa": {
+"input": [
+"A string `word1` on one line.",
+"A string `word2` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "horse\nros",
+"out": "3"
+},
+{
+"in": "intention\nexecution",
+"out": "5"
+},
+{
+"in": "\nabc",
+"out": "3"
+}
+]
+}
+},
+"x-swap": {
+"examples": [
+{
+"input": "a = 5, b = 9",
+"output": "[9,5]"
+},
+{
+"input": "a = -3, b = 7",
+"output": "[7,-3]"
+},
+{
+"input": "a = 0, b = 0",
+"output": "[0,0]"
+}
+],
+"oa": {
+"input": [
+"A single integer `a`.",
+"A single integer `b`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "5\n9",
+"out": "9 5"
+},
+{
+"in": "-3\n7",
+"out": "7 -3"
+},
+{
+"in": "0\n0",
+"out": "0 0"
+}
+]
+}
+},
+"x-fact": {
+"examples": [
+{
+"input": "n = 5",
+"output": "120"
+},
+{
+"input": "n = 0",
+"output": "1"
+},
+{
+"input": "n = 1",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "5",
+"out": "120"
+},
+{
+"in": "0",
+"out": "1"
+},
+{
+"in": "1",
+"out": "1"
+}
+]
+}
+},
+"9": {
+"examples": [
+{
+"input": "x = 121",
+"output": "true"
+},
+{
+"input": "x = -121",
+"output": "false"
+},
+{
+"input": "x = 10",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A single integer `x`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "121",
+"out": "true"
+},
+{
+"in": "-121",
+"out": "false"
+},
+{
+"in": "10",
+"out": "false"
+}
+]
+}
+},
+"x-arm": {
+"examples": [
+{
+"input": "n = 153",
+"output": "true"
+},
+{
+"input": "n = 9474",
+"output": "true"
+},
+{
+"input": "n = 123",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "153",
+"out": "true"
+},
+{
+"in": "9474",
+"out": "true"
+},
+{
+"in": "123",
+"out": "false"
+}
+]
+}
+},
+"x-prime": {
+"examples": [
+{
+"input": "n = 49",
+"output": "false"
+},
+{
+"input": "n = 7",
+"output": "true"
+},
+{
+"input": "n = 1",
+"output": "false"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "49",
+"out": "false"
+},
+{
+"in": "7",
+"out": "true"
+},
+{
+"in": "1",
+"out": "false"
+}
+]
+}
+},
+"x-gcd": {
+"examples": [
+{
+"input": "a = 12, b = 18",
+"output": "[6,36]"
+},
+{
+"input": "a = 7, b = 3",
+"output": "[1,21]"
+},
+{
+"input": "a = 100, b = 75",
+"output": "[25,300]"
+}
+],
+"oa": {
+"input": [
+"A single integer `a`.",
+"A single integer `b`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "12\n18",
+"out": "6 36"
+},
+{
+"in": "7\n3",
+"out": "1 21"
+},
+{
+"in": "100\n75",
+"out": "25 300"
+}
+]
+}
+},
+"x-pow": {
+"examples": [
+{
+"input": "x = 3, n = 5",
+"output": "243"
+},
+{
+"input": "x = 2, n = 10",
+"output": "1024"
+},
+{
+"input": "x = 5, n = 0",
+"output": "1"
+}
+],
+"oa": {
+"input": [
+"A single integer `x`.",
+"A single integer `n`."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "3\n5",
+"out": "243"
+},
+{
+"in": "2\n10",
+"out": "1024"
+},
+{
+"in": "5\n0",
+"out": "1"
+}
+]
+}
+},
+"x-fib": {
+"examples": [
+{
+"input": "n = 7",
+"output": "[0,1,1,2,3,5,8]"
+},
+{
+"input": "n = 0",
+"output": "[]"
+},
+{
+"input": "n = 1",
+"output": "[0]"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "7",
+"out": "0 1 1 2 3 5 8"
+},
+{
+"in": "0",
+"out": "[]"
+},
+{
+"in": "1",
+"out": "0"
+}
+]
+}
+},
+"66": {
+"examples": [
+{
+"input": "digits = [1,9,9]",
+"output": "[2,0,0]"
+},
+{
+"input": "digits = [1,2,3]",
+"output": "[1,2,4]"
+},
+{
+"input": "digits = [9,9]",
+"output": "[1,0,0]"
+}
+],
+"oa": {
+"input": [
+"An integer `n` (length of `digits`), then a line with `n` space-separated values of `digits`."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "3\n1 9 9",
+"out": "2 0 0"
+},
+{
+"in": "3\n1 2 3",
+"out": "1 2 4"
+},
+{
+"in": "2\n9 9",
+"out": "1 0 0"
+}
+]
+}
+},
+"202": {
+"examples": [
+{
+"input": "n = 19",
+"output": "true"
+},
+{
+"input": "n = 2",
+"output": "false"
+},
+{
+"input": "n = 1",
+"output": "true"
+}
+],
+"oa": {
+"input": [
+"A single integer `n`."
+],
+"output": "Print `true` or `false`.",
+"samples": [
+{
+"in": "19",
+"out": "true"
+},
+{
+"in": "2",
+"out": "false"
+},
+{
+"in": "1",
+"out": "true"
+}
+]
+}
+},
+"48": {
+"examples": [
+{
+"input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+"output": "[[7,4,1],[8,5,2],[9,6,3]]"
+},
+{
+"input": "matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]",
+"output": "[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]"
+},
+{
+"input": "matrix = [[1]]",
+"output": "[[1]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `matrix`), then `r` lines with `c` space-separated values."
+],
+"output": "Modify in place, then print the resulting grid: print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "3 3\n1 2 3\n4 5 6\n7 8 9",
+"out": "3\n7 4 1\n8 5 2\n9 6 3"
+},
+{
+"in": "4 4\n5 1 9 11\n2 4 8 10\n13 3 6 7\n15 14 12 16",
+"out": "4\n15 13 2 5\n14 3 4 1\n12 6 8 9\n16 7 10 11"
+},
+{
+"in": "1 1\n1",
+"out": "1\n1"
+}
+]
+}
+},
+"54": {
+"examples": [
+{
+"input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
+"output": "[1,2,3,4,8,12,11,10,9,5,6,7]"
+},
+{
+"input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+"output": "[1,2,3,6,9,8,7,4,5]"
+},
+{
+"input": "matrix = [[1],[2],[3]]",
+"output": "[1,2,3]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `matrix`), then `r` lines with `c` space-separated values."
+],
+"output": "Print the values space-separated on one line (print `[]` if there are none).",
+"samples": [
+{
+"in": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+"out": "1 2 3 4 8 12 11 10 9 5 6 7"
+},
+{
+"in": "3 3\n1 2 3\n4 5 6\n7 8 9",
+"out": "1 2 3 6 9 8 7 4 5"
+},
+{
+"in": "3 1\n1\n2\n3",
+"out": "1 2 3"
+}
+]
+}
+},
+"73": {
+"examples": [
+{
+"input": "matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
+"output": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+},
+{
+"input": "matrix = [[1,1,1],[1,0,1],[1,1,1]]",
+"output": "[[1,0,1],[0,0,0],[1,0,1]]"
+}
+],
+"oa": {
+"input": [
+"Two integers `r c` (rows and columns of `matrix`), then `r` lines with `c` space-separated values."
+],
+"output": "Modify in place, then print the resulting grid: print the number of rows `k`, then each row on its own line (values space-separated).",
+"samples": [
+{
+"in": "3 4\n0 1 2 0\n3 4 5 2\n1 3 1 5",
+"out": "3\n0 0 0 0\n0 4 5 0\n0 3 1 0"
+},
+{
+"in": "3 3\n1 1 1\n1 0 1\n1 1 1",
+"out": "3\n1 0 1\n0 0 0\n1 0 1"
+}
+]
+}
+},
+"50": {
+"examples": [
+{
+"input": "x = 2.0, n = -2",
+"output": "0.25"
+},
+{
+"input": "x = 2.0, n = 10",
+"output": "1024.0"
+},
+{
+"input": "x = 2.1, n = 3",
+"output": "9.261"
+}
+],
+"oa": {
+"input": [
+"A single number `x`.",
+"A single integer `n`."
+],
+"output": "Print the answer rounded to 5 decimal places.",
+"samples": [
+{
+"in": "2.0\n-2",
+"out": "0.25"
+},
+{
+"in": "2.0\n10",
+"out": "1024.0"
+},
+{
+"in": "2.1\n3",
+"out": "9.261"
+}
+]
+}
+},
+"43": {
+"examples": [
+{
+"input": "num1 = \"123\", num2 = \"45\"",
+"output": "\"5535\""
+},
+{
+"input": "num1 = \"2\", num2 = \"3\"",
+"output": "\"6\""
+},
+{
+"input": "num1 = \"123\", num2 = \"456\"",
+"output": "\"56088\""
+}
+],
+"oa": {
+"input": [
+"A string `num1` on one line.",
+"A string `num2` on one line."
+],
+"output": "Print the answer.",
+"samples": [
+{
+"in": "123\n45",
+"out": "5535"
+},
+{
+"in": "2\n3",
+"out": "6"
+},
+{
+"in": "123\n456",
+"out": "56088"
+}
+]
+}
+},
+"2013": {
+"examples": [
+{
+"input": "[\"DetectSquares\",\"add\",\"add\",\"add\",\"count\",\"count\",\"add\",\"count\"]\n[[],[[3,10]],[[11,2]],[[3,2]],[[11,10]],[[14,8]],[[11,2]],[[11,10]]]",
+"output": "[null,null,null,null,1,0,null,2]"
+},
+{
+"input": "[\"DetectSquares\",\"add\",\"count\"]\n[[],[[1,1]],[[1,1]]]",
+"output": "[null,null,0]"
+}
+],
+"oa": {
+"input": [
+"Next: an integer `q`, the number of operations.",
+"Then `q` lines, each an operation name followed by its arguments."
+],
+"output": "Print the result of each operation on its own line (`null` for operations that return nothing).",
+"samples": [
+{
+"in": "7\nadd 3 10\nadd 11 2\nadd 3 2\ncount 11 10\ncount 14 8\nadd 11 2\ncount 11 10",
+"out": "null\nnull\nnull\n1\n0\nnull\n2"
+},
+{
+"in": "2\nadd 1 1\ncount 1 1",
+"out": "null\n0"
+}
+]
+}
+}
+}
