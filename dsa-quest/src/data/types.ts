@@ -50,6 +50,11 @@ export interface Problem {
   whatIf: WhatIf[];
   tips: string[];
   say?: string; // what to say to the interviewer
+  /** brute-force version (same function name) — from data/race.ts */
+  brute?: string;
+  /** Python call with {n} = input size, for the Complexity Race */
+  gen?: string;
+  sizes?: number[];
 }
 
 export interface Variation {

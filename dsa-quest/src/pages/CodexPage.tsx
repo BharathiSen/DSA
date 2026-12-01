@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PATTERNS, patternById, problemsOfPattern, REFERENCE, WORLDS, worldById } from "../data";
 import type { Variation } from "../data/types";
-import { patternGameWin, useStore } from "../game/progress";
+import { badgeDone, patternGameWin, useStore } from "../game/progress";
 import { useTrace } from "../engine/useTrace";
 import { Player } from "../viz/Player";
 import { CodeShuffle } from "../viz/Games";
 import { CodeView } from "../viz/CodeView";
-import { LevelCard, SourceTag } from "../ui/common";
+import { LevelCard, PATTERN_ICON, SourceTag } from "../ui/common";
 
 export function CodexPage() {
   const s = useStore();
@@ -72,9 +72,10 @@ export function CodexPage() {
               return (
                 <Link key={pid} to={`/codex/${pid}`} className="card" style={{ color: "var(--text)", textDecoration: "none", borderColor: s.earned[`pat:shuffle:${pid}`] ? w.color : undefined }}>
                   <div className="row gap" style={{ justifyContent: "space-between" }}>
-                    <b>{pt.name}</b>
+                    <b>{PATTERN_ICON[pid]} {pt.name}</b>
                     <SourceTag s={pt.source} />
                   </div>
+                  {badgeDone(pid, s) && <span className="tag" style={{ color: "#000", background: "var(--gold)", borderColor: "var(--gold)", marginTop: 6 }}>🏅 badge unlocked</span>}
                   <p className="muted small" style={{ margin: "6px 0" }}>{pt.core}</p>
                   <div className="wprog" style={{ "--wc": w.color } as React.CSSProperties}>
                     <div className="bar"><i style={{ width: `${ps.length ? (d / ps.length) * 100 : 0}%` }} /></div>
@@ -117,6 +118,7 @@ function TriggerSearch() {
 export function PatternPage() {
   const { id = "" } = useParams();
   const pt = patternById[id];
+  const s = useStore();
   if (!pt) return <div>Pattern not found. <Link to="/codex">Back</Link></div>;
   const w = worldById[pt.world];
   const ps = problemsOfPattern(pt.id);
@@ -131,8 +133,9 @@ export function PatternPage() {
         <div className="row gap">
           <SourceTag s={pt.source} />
           <span className="tag">{ps.length} problems</span>
+          {badgeDone(pt.id, s) ? <span className="tag" style={{ color: "#000", background: "var(--gold)", borderColor: "var(--gold)" }}>🏅 badge unlocked</span> : <span className="tag">🏅 badge: solve all {ps.filter((p) => p.pattern === pt.id).length} main problems</span>}
         </div>
-        <h1 style={{ marginTop: 8 }}>🧩 {pt.name}</h1>
+        <h1 style={{ marginTop: 8 }}>{PATTERN_ICON[pt.id] ?? "🧩"} {pt.name}</h1>
         <p style={{ fontSize: "1.1rem" }}>
           <b>Core idea:</b> {pt.core}
         </p>

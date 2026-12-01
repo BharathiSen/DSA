@@ -51,6 +51,7 @@ export type CountResult = Omit<TraceResult, "steps">;
 
 export interface TestRow {
   call: string;
+  refOk?: boolean;
   expected: string;
   got: string;
   pass: boolean;

@@ -5,7 +5,7 @@ let py = null;
 const ready = (async () => {
   const { loadPyodide } = await import(base + "pyodide/pyodide.mjs");
   py = await loadPyodide({ indexURL: base + "pyodide/" });
-  const src = await (await fetch(base + "engine.py")).text();
+  const src = await (await fetch(base + "engine.py?v=" + Date.now())).text();
   py.runPython(src);
   postMessage({ id: 0, ready: true });
 })();

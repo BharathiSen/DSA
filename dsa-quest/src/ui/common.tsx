@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Problem } from "../data/types";
 import { rankOf, useStore, type PState } from "../game/progress";
-import { patternById, WORLDS, PROBLEMS } from "../data";
+import { MINIBOSS, patternById, WORLDS, PROBLEMS } from "../data";
 
 export function Medal({ st }: { st?: PState }) {
   const r = rankOf(st);
@@ -43,6 +43,7 @@ export function LevelCard({ p, color }: { p: Problem; color?: string }) {
       <div className="grow">
         <div className="ltitle">
           {p.boss && "👑 "}
+          {MINIBOSS.has(p.id) && "🛡️ "}
           {p.title}
         </div>
         <div className="lmeta">
@@ -55,6 +56,8 @@ export function LevelCard({ p, color }: { p: Problem; color?: string }) {
     </Link>
   );
 }
+
+export const PATTERN_ICON: Record<string, string> = {"python-basics": "🐍", "arrays-hashing": "🗂️", "freq": "🔢", "hash-lookup": "🔍", "hash-group": "🧺", "prefix": "➕", "bit": "💡", "two-pointers": "👉", "sliding-window": "🪟", "stack": "🥞", "binary-search": "🎯", "linked-list": "🔗", "trees": "🌳", "heap": "⛰️", "intervals": "📏", "greedy": "💰", "kadane": "📈", "backtracking": "🌀", "tries": "🔤", "graphs": "🕸️", "adv-graphs": "🛰️", "dp1": "🧮", "dp2": "🧊", "math": "📐"};
 
 const FREE_KEY = "dsa-quest-free-roam";
 export const isFreeRoam = () => localStorage.getItem(FREE_KEY) === "1";

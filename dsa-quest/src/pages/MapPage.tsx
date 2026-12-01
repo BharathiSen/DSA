@@ -85,6 +85,13 @@ export default function MapPage() {
               </Link>
             ))}
             {due.length > 3 && <div className="muted small" style={{ marginTop: 6 }}>+{due.length - 3} more reviews due — see Stats.</div>}
+            <Link className="quest" to="/arena">
+              <span className="qi">🏟️</span>
+              <span className="grow">
+                <b>Arena:</b> 20 rapid-fire pattern questions
+                <div className="muted small">best score {s.arena?.best ?? 0} — beat it</div>
+              </span>
+            </Link>
             <Link className="quest" to={`/codex/${potd.id}`}>
               <span className="qi">🧩</span>
               <span className="grow">

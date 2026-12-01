@@ -90,6 +90,120 @@ def run_stdin(fn, text):
     printed = out.getvalue()[start:] if hasattr(out, "getvalue") else ""
     return printed.strip()
 
+# ---------- input generators for the Complexity Race (deterministic) ----------
+def _rng(n, seed):
+    return random.Random(seed * 1000003 + n)
+
+def rand_list(n, lo=-50, hi=50, seed=7):
+    r = _rng(n, seed)
+    return [r.randint(lo, hi) for _ in range(n)]
+
+def rand_str(n, alpha="abcdefghijklmnopqrstuvwxyz", seed=7):
+    r = _rng(n, seed)
+    return "".join(r.choice(alpha) for _ in range(n))
+
+def _side(n):
+    return max(2, int(round(n ** 0.5)))
+
+def rand_grid(n, ints=False, chars=("1", "0"), seed=7):
+    s = _side(n); r = _rng(n, seed)
+    if ints:
+        return [[1 if r.random() < 0.5 else 0 for _ in range(s)] for _ in range(s)]
+    return [[chars[0] if r.random() < 0.5 else chars[1] for _ in range(s)] for _ in range(s)]
+
+def rand_oranges(n, seed=7):
+    s = _side(n); r = _rng(n, seed)
+    g = [[1 if r.random() < 0.8 else 0 for _ in range(s)] for _ in range(s)]
+    g[0][0] = 2
+    return g
+
+def rand_rooms(n, seed=7):
+    s = _side(n); r = _rng(n, seed); INF = 2147483647
+    g = [[(-1 if r.random() < 0.2 else INF) for _ in range(s)] for _ in range(s)]
+    g[0][0] = 0
+    g[s - 1][s - 1] = 0
+    return g
+
+def rand_heights(n, seed=7):
+    s = _side(n); r = _rng(n, seed)
+    return [[r.randint(0, 9) for _ in range(s)] for _ in range(s)]
+
+def rand_tree(n, seed=7):
+    vals = list(range(1, n + 1))
+    _rng(n, seed).shuffle(vals)
+    root = None
+    for v in vals:
+        if root is None:
+            root = TreeNode(v); continue
+        cur = root
+        while True:
+            if v < cur.val:
+                if cur.left is None:
+                    cur.left = TreeNode(v); break
+                cur = cur.left
+            else:
+                if cur.right is None:
+                    cur.right = TreeNode(v); break
+                cur = cur.right
+    return root
+
+def bst_from_sorted(vals):
+    if not vals:
+        return None
+    m = len(vals) // 2
+    return TreeNode(vals[m], bst_from_sorted(vals[:m]), bst_from_sorted(vals[m + 1:]))
+
+def pre_in(n):
+    t = rand_tree(n); pre = []; ino = []
+    def walk(x):
+        if x:
+            pre.append(x.val); walk(x.left); ino.append(x.val); walk(x.right)
+    walk(t)
+    return pre, ino
+
+def push_min_ops(n):
+    vals = rand_list(n)
+    ops = ["MinStack"]; args = [[]]
+    for v in vals:
+        ops += ["push", "getMin"]; args += [[v], []]
+    return ops, args
+
+def timemap_ops(n):
+    ops = ["TimeMap"]; args = [[]]
+    for t in range(1, n + 1):
+        ops.append("set"); args.append(["k", "v" + str(t), t])
+    for t in range(1, n + 1):
+        ops.append("get"); args.append(["k", t])
+    return ops, args
+
+def lru_ops(n):
+    ops = ["LRUCache"]; args = [[max(1, n // 2)]]
+    for i in range(n):
+        ops += ["put", "get"]; args += [[i, i], [i // 2]]
+    return ops, args
+
+def trie_ops(n, cls="Trie", add="insert"):
+    words = [rand_str(5, "abcd", i) for i in range(n)]
+    return [cls] + [add] * n + ["search"] * n, [[]] + [[w] for w in words] + [[w] for w in words]
+
+def rand_weighted(n, seed=7):
+    r = _rng(n, seed)
+    edges = [[i, i + 1, r.randint(1, 9)] for i in range(1, n)]
+    edges += [[r.randint(1, n), r.randint(1, n), r.randint(1, 20)] for _ in range(n)]
+    return edges
+
+def rand_flights(n, seed=7):
+    r = _rng(n, seed)
+    fl = [[i, i + 1, r.randint(10, 100)] for i in range(n - 1)]
+    fl += [[r.randrange(n), r.randrange(n), r.randint(50, 500)] for _ in range(2 * n)]
+    return [f for f in fl if f[0] != f[1]]
+
+def prime_near(x):
+    x = max(2, x)
+    while any(x % d == 0 for d in range(2, int(x ** 0.5) + 1)):
+        x += 1
+    return x
+
 def run_ops(cls, ops, args):
     obj = None; out = []
     for op, a in zip(ops, args):
@@ -325,10 +439,10 @@ def tests(a):
     out = []
     how = a.get("cmp", "exact")
     for call in a["calls"]:
-        ref = _execute(a["ref"], call, a.get("setup", ""), "count", 300000)
+        ref = _execute(a["ref"], call, a.get("setup", ""), "count", a.get("refMax", 300000))
         got = _execute(a["code"], call, a.get("setup", ""), "count", a.get("max", 300000))
         passed = bool(ref["ok"] and got["ok"] and _norm(ref["_val"], how) == _norm(got["_val"], how))
-        out.append({"call": call, "expected": ref.get("repr", ref.get("error")), "got": got.get("repr", got.get("error")),
+        out.append({"call": call, "refOk": bool(ref["ok"]), "expected": ref.get("repr", ref.get("error")), "got": got.get("repr", got.get("error")),
                     "pass": passed, "refSteps": ref["count"], "steps": got["count"], "error": got.get("error"),
                     "errLine": got.get("errLine"), "limit": got.get("limit", False)})
     return {"tests": out}

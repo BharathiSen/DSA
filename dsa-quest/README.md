@@ -32,6 +32,9 @@ The output goes to `dist/`. It works from any folder or from GitHub Pages becaus
 | 🗺️ Map | Shows the 19 worlds in your tracker's order. Each world unlocks when the previous one is half cleared (or turn on "free roam"). It also shows daily quests, the reviews that are due, and a pattern of the day. |
 | ⚔️ Level (problem) | Tabs: Brief, pattern-recognition quiz, Approaches table, **Visualize**, **Break It**, Games, Practice (your code vs the reference on tests), Tips, Companies, Notes. |
 | 📘 Codex | 24 pattern cards. Each has a runnable boilerplate template, its variations, "question says → use" triggers, tips and traps, and a Template Shuffle drill. It also has the notebook's complexity rules and the OA memory trick. |
+| 🎤 Interview (per problem) | **Edge-Case Hunter** (type an input that breaks a planted bug), **Dry-Run Table** (fill each variable after every line, graded), **Complexity Race** (guess time/space, then race brute vs optimal on growing n). |
+| 🏟️ Arena | 20 rapid-fire "which pattern?" questions, 15 s each, best score saved. |
+| ⚔️ Bosses & badges | World bosses 👑 and pattern mini-bosses 🛡️ are timed fights in Practice. A 🏅 badge unlocks when every problem of a pattern is solved. |
 | 🔬 Lab | Trace any Python line by line, or load any of the 160 problems. |
 | 🏢 Companies | 318 companies matched to your 145 LeetCode problems, with frequency, how recently each was asked, a readiness %, and a 45-minute mock round. |
 | 📊 Stats | Mastery heatmap, XP chart, weakest patterns, revision queue, and export / import. |

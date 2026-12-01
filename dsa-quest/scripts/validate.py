@@ -45,6 +45,30 @@ for p in data["problems"]:
         slower = sum(x["steps"] for x in rows) > 1.3 * sum(x["refSteps"] for x in rows)
         if not fails and not slower:
             print(f"[{pid}] whatIf has NO visible effect: {w['q']}")
+    # brute force must agree with the optimal solution (order-insensitive for lists)
+    if p.get("brute"):
+        for call in [p["call"]] + p.get("tests", []):
+            a = ex(p["code"], call, setup, "count", 300000)
+            b = ex(p["brute"], call, setup, "count", 2000000)
+            if b.get("limit"):
+                continue  # exponential brute on a big test — fine
+            if not b["ok"]:
+                print(f"[{pid}] BRUTE crashed on {call[:50]}: {b.get('error')}"); bad += 1
+                continue
+            same = a["ok"] and (g["_norm"](a["_val"], p.get("cmp", "exact")) == g["_norm"](b["_val"], p.get("cmp", "exact"))
+                                or g["_norm"](a["_val"], "deep") == g["_norm"](b["_val"], "deep"))
+            if not same:
+                print(f"[{pid}] BRUTE disagrees on {call[:50]}: {a.get('repr')} vs {b.get('repr')}"); bad += 1
+    if p.get("gen"):
+        sizes = p.get("sizes") or [8, 16, 32, 64, 128]
+        for code_name in ["code", "brute"]:
+            if not p.get(code_name):
+                continue
+            for nn in (sizes[0], sizes[-1]):
+                call = p["gen"].replace("{n}", str(nn))
+                rr = ex(p[code_name], call, setup, "count", 300000)
+                if not rr["ok"] and not rr.get("limit"):
+                    print(f"[{pid}] GEN {code_name} n={nn} failed: {rr.get('error')}"); bad += 1
     print(f"ok  {pid:10} steps={nsteps:5} result={r['repr'][:60]}")
 
 for pat in data["patterns"]:

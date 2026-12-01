@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { PATTERNS, PROBLEMS, problemsOfPattern, WORLDS, problemsOfWorld } from "../data";
-import { dueReviews, exportBackup, importBackup, levelOf, rankOf, streak, toggleSound, useStore, xpOf } from "../game/progress";
+import { MINIBOSS, PATTERNS, PROBLEMS, problemsOfPattern, WORLDS, problemsOfWorld } from "../data";
+import { badgeDone, dueReviews, exportBackup, importBackup, levelOf, rankOf, streak, toggleSound, useStore, xpOf } from "../game/progress";
+import { PATTERN_ICON } from "../ui/common";
 import { LevelCard } from "../ui/common";
 
 export default function StatsPage() {
@@ -63,6 +64,36 @@ export default function StatsPage() {
               <div className="pbar"><i style={{ width: `${pct * 100}%`, background: "var(--pink)" }} /></div>
             </div>
           ))}
+        </div>
+      </div>
+
+      <div className="section-title"><h2>🏅 Pattern badges</h2><span className="muted small">solve every problem whose main pattern it is</span></div>
+      <div className="badges">
+        {PATTERNS.filter((pt) => PROBLEMS.some((p) => p.pattern === pt.id)).map((pt) => {
+          const ps = PROBLEMS.filter((p) => p.pattern === pt.id);
+          const d = ps.filter((p) => s.p[p.id]?.d).length;
+          const on = badgeDone(pt.id, s);
+          return (
+            <Link key={pt.id} to={`/codex/${pt.id}`} className={"badge" + (on ? " on" : "")} title={pt.name}>
+              <div className="bi">{PATTERN_ICON[pt.id] ?? "🧩"}</div>
+              <div className="bn">{pt.name.split(" (")[0]}</div>
+              <div className="muted small">{on ? "UNLOCKED" : `${d}/${ps.length}`}</div>
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="section-title"><h2>⚔️ Bosses</h2><span className="muted small">👑 world bosses · 🛡️ pattern mini-bosses — beat them in Practice against the clock</span></div>
+      <div className="card">
+        <div className="row gap">
+          {PROBLEMS.filter((p) => p.boss || MINIBOSS.has(p.id)).map((p) => {
+            const t = s.p[p.id]?.boss;
+            return (
+              <Link key={p.id} to={`/p/${p.id}?tab=practice`} className="tag" style={t ? { color: "#000", background: p.boss ? "var(--pink)" : "var(--violet)", borderColor: "transparent" } : undefined} title={t ? `defeated in ${Math.floor(t / 60)}m ${t % 60}s` : "not defeated"}>
+                {p.boss ? "👑" : "🛡️"} {p.title}
+              </Link>
+            );
+          })}
         </div>
       </div>
 

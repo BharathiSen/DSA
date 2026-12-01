@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HashRouter, NavLink, Link, Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { PROBLEMS } from "./data";
+import { PROBLEMS, PATTERNS } from "./data";
 import { getStore, levelOf, onToast, seed, streak, useStore, xpOf, type Toast } from "./game/progress";
 import { useEngineStatus } from "./engine/useTrace";
 import { warmUp } from "./engine/runner";
@@ -12,8 +12,9 @@ import { CodexPage, PatternPage } from "./pages/CodexPage";
 import LabPage from "./pages/LabPage";
 import { CompaniesPage, CompanyPage } from "./pages/CompaniesPage";
 import StatsPage from "./pages/StatsPage";
+import ArenaPage from "./pages/ArenaPage";
 
-seed(PROBLEMS);
+seed(PROBLEMS, Object.fromEntries(PATTERNS.map((p) => [p.id, p.name])));
 
 function Hud() {
   const s = useStore();
@@ -133,6 +134,7 @@ export default function App() {
           <nav className="nav">
             <NavLink to="/" end>🗺️ Map</NavLink>
             <NavLink to="/codex">📘 Codex</NavLink>
+            <NavLink to="/arena">🏟️ Arena</NavLink>
             <NavLink to="/lab">🔬 Lab</NavLink>
             <NavLink to="/companies">🏢 Companies</NavLink>
             <NavLink to="/stats">📊 Stats</NavLink>
@@ -147,6 +149,7 @@ export default function App() {
             <Route path="/codex" element={<CodexPage />} />
             <Route path="/codex/:id" element={<PatternPage />} />
             <Route path="/lab" element={<LabPage />} />
+            <Route path="/arena" element={<ArenaPage />} />
             <Route path="/companies" element={<CompaniesPage />} />
             <Route path="/companies/:name" element={<CompanyPage />} />
             <Route path="/stats" element={<StatsPage />} />

@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import CodeMirror from "@uiw/react-codemirror";
 import { python } from "@codemirror/lang-python";
-import { companiesFor, lcUrl, PATTERNS, patternById, PROBLEMS, problemById, RECENCY, worldById, COMPANY_SOURCE } from "../data";
+import { companiesFor, lcUrl, MINIBOSS, PATTERNS, patternById, PROBLEMS, problemById, RECENCY, worldById, COMPANY_SOURCE } from "../data";
 import type { Problem } from "../data/types";
-import { gameWin, reviewDone, setDone, setNote, setRevised, useStore, REVIEW_GAPS } from "../game/progress";
+import { bossWin, gameWin, reviewDone, setDone, setNote, setRevised, useStore, REVIEW_GAPS } from "../game/progress";
+import { ComplexityRace, DryRun, EdgeHunter } from "../viz/Interview";
+import { CodeView } from "../viz/CodeView";
 import { useTrace } from "../engine/useTrace";
 import { runTests } from "../engine/runner";
 import type { TestRow } from "../engine/types";
@@ -18,6 +20,7 @@ const TABS = [
   ["approach", "🪜 Approaches"],
   ["viz", "▶ Visualize"],
   ["break", "🔨 Break It"],
+  ["interview", "🎤 Interview"],
   ["games", "🎮 Games"],
   ["practice", "⌨️ Practice"],
   ["tips", "💡 Tips"],
@@ -62,6 +65,7 @@ export default function ProblemPage() {
             {p.lc ? <span className="tag">LC {p.lc}</span> : <span className="tag">Other</span>}
             <DiffTag d={p.diff} />
             {p.boss && <span className="tag boss">BOSS ×2 XP</span>}
+            {MINIBOSS.has(p.id) && <span className="tag mini">🛡️ MINI-BOSS</span>}
             <PatternLink id={p.pattern} />
             {p.alt && <PatternLink id={p.alt} />}
             {url && (
@@ -114,6 +118,7 @@ export default function ProblemPage() {
           <BreakIt code={p.code} call={p.call} setup={p.setup} hints={p.viz} whatIf={p.whatIf} tests={p.tests} cmp={p.cmp} onBroke={() => gameWin(p, "brk")} />
         </div>
       )}
+      {tab === "interview" && <Interview p={p} />}
       {tab === "games" && <Games p={p} />}
       {tab === "practice" && <Practice p={p} />}
       {tab === "tips" && <Tips p={p} />}
@@ -213,6 +218,13 @@ function Approaches({ p }: { p: Problem }) {
           ))}
         </tbody>
       </table>
+      {p.brute && (
+        <details style={{ marginTop: 14 }}>
+          <summary style={{ cursor: "pointer", fontWeight: 600 }}>🐢 Show the brute-force code ({p.approaches[0][2]})</summary>
+          <div style={{ marginTop: 8 }}><CodeView code={p.brute} hideHits /></div>
+          <p className="muted small">Watch it run next to the optimal one in ▶ Visualize → "Compare with brute force", or race them in 🎤 Interview → Complexity Race.</p>
+        </details>
+      )}
       {p.say && (
         <div className="callout" style={{ marginTop: 14 }}>
           <span className="kicker">🗣️ say this in the interview</span>
@@ -235,6 +247,8 @@ function Visualize({ p }: { p: Problem }) {
     setDraft(p.call);
   }, [p.call]);
   const { trace, loading, error } = useTrace(p.code, call, p.setup);
+  const [cmp, setCmp] = useState(false);
+  const bt = useTrace(cmp && p.brute ? p.brute : null, cmp ? call : null, p.setup);
   return (
     <div>
       <div className="row gap" style={{ marginBottom: 10 }}>
@@ -248,10 +262,82 @@ function Visualize({ p }: { p: Problem }) {
           </button>
         ))}
       </div>
-      <Player code={p.code} trace={trace} loading={loading} error={error} hints={p.viz} keyboard />
+      {p.brute && (
+        <div className="row gap" style={{ marginBottom: 10 }}>
+          <button className={"btn sm" + (cmp ? " on" : "")} onClick={() => setCmp(!cmp)}>⚖️ {cmp ? "Hide" : "Compare with"} brute force</button>
+          {cmp && bt.trace && trace && (
+            <span className="small">
+              🐢 brute: <b className="mono">{bt.trace.count}</b> lines · ⚡ optimal: <b className="mono">{trace.count}</b> lines
+              {trace.count > 0 && <span className="muted"> (×{(bt.trace.count / trace.count).toFixed(1)} on this input)</span>}
+            </span>
+          )}
+        </div>
+      )}
+      {cmp && p.brute ? (
+        <div className="cmp-grid">
+          <Player code={p.brute} trace={bt.trace} loading={bt.loading} error={bt.error} hints={p.viz} compact title={<span>🐢 Brute force · <span className="muted mono small">{p.approaches[0][2]}</span></span>} />
+          <Player code={p.code} trace={trace} loading={loading} error={error} hints={p.viz} compact keyboard title={<span>⚡ Optimal · <span className="muted mono small">{(p.approaches.find((a) => a[0].includes("✔")) ?? p.approaches[p.approaches.length - 1])[2]}</span></span>} />
+        </div>
+      ) : (
+        <Player code={p.code} trace={trace} loading={loading} error={error} hints={p.viz} keyboard />
+      )}
       <p className="muted small" style={{ marginTop: 8 }}>
         Keys: ← / → step, space play/pause. Click a line number to jump to its next execution. The amber ×n is how many times each line has run so far — the time complexity, live.
       </p>
+    </div>
+  );
+}
+
+function Interview({ p }: { p: Problem }) {
+  const [m, setM] = useState<"edge" | "dry" | "cx">("edge");
+  return (
+    <div>
+      <div className="callout" style={{ marginBottom: 12 }}>
+        <b>Interview mode</b> trains the three things interviewers grade beyond "does it run": edge cases, dry runs and complexity.
+      </div>
+      <div className="seg" style={{ marginBottom: 14 }}>
+        <button className={"btn sm" + (m === "edge" ? " on" : "")} onClick={() => setM("edge")}>🎯 Edge-Case Hunter</button>
+        <button className={"btn sm" + (m === "dry" ? " on" : "")} onClick={() => setM("dry")}>📝 Dry-Run Table</button>
+        <button className={"btn sm" + (m === "cx" ? " on" : "")} onClick={() => setM("cx")}>🏁 Complexity Race</button>
+      </div>
+      {m === "edge" && <EdgeHunter p={p} onWin={() => gameWin(p, "edge")} />}
+      {m === "dry" && <DryRun p={p} onWin={() => gameWin(p, "dry")} />}
+      {m === "cx" && <ComplexityRace p={p} onWin={() => gameWin(p, "cx")} />}
+    </div>
+  );
+}
+
+const BOSS_MIN = { Easy: 15, Medium: 25, Hard: 40 };
+const bossLimit = (p: Problem) => BOSS_MIN[p.diff] * (p.boss ? 1 : 0.8) * 60;
+const mmss = (x: number) => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(Math.round(x) % 60).padStart(2, "0")}`;
+
+function BossBar({ p, fight, onStart, onQuit }: { p: Problem; fight: number | null; onStart: () => void; onQuit: () => void }) {
+  const s = useStore();
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (fight === null) return;
+    const t = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(t);
+  }, [fight]);
+  const mini = !p.boss;
+  const limit = bossLimit(p);
+  const best = s.p[p.id]?.boss;
+  const left = fight === null ? limit : Math.max(0, Math.round(limit - (now - fight) / 1000));
+  return (
+    <div className="bossbar">
+      <span style={{ fontSize: "1.8rem" }}>{mini ? "🛡️" : "👑"}</span>
+      <div className="grow">
+        <b>{mini ? "Mini-boss" : "Boss"} fight</b> — solve it from scratch before the clock runs out ({mmss(limit)}).
+        <div className="muted small">{best ? `Defeated ✓ best time ${mmss(best)}` : "Not defeated yet"} · win = {mini ? "+25" : "+60"} XP</div>
+      </div>
+      {fight === null ? (
+        <button className="btn primary" onClick={onStart}>⚔️ Start fight</button>
+      ) : (
+        <>
+          <span className="timer" style={{ color: left < 60 ? "var(--red)" : "var(--amber)" }}>{mmss(left)}</span>
+          <button className="btn sm" onClick={onQuit}>Retreat</button>
+        </>
+      )}
     </div>
   );
 }
@@ -291,8 +377,11 @@ function Practice({ p }: { p: Problem }) {
   const [rows, setRows] = useState<TestRow[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [fight, setFight] = useState<number | null>(null);
+  const [bossMsg, setBossMsg] = useState("");
   const s = useStore();
   const st = s.p[p.id];
+  const isBoss = p.boss || MINIBOSS.has(p.id);
   useEffect(() => {
     localStorage.setItem(key, code);
   }, [code, key]);
@@ -302,6 +391,14 @@ function Practice({ p }: { p: Problem }) {
     try {
       const r = await runTests({ ref: p.code, code, calls: [p.call, ...(p.tests ?? [])], setup: p.setup, cmp: p.cmp });
       setRows(r.tests);
+      if (fight !== null && r.tests.every((t) => t.pass)) {
+        const secs = Math.round((Date.now() - fight) / 1000);
+        if (secs <= bossLimit(p)) {
+          bossWin(p, secs, !p.boss);
+          setBossMsg(`🏆 Defeated in ${mmss(secs)}!`);
+        } else setBossMsg("⌛ All tests pass, but the clock ran out — the boss escaped. Try again!");
+        setFight(null);
+      }
     } catch (e) {
       setErr(String((e as Error).message));
     }
@@ -311,6 +408,11 @@ function Practice({ p }: { p: Problem }) {
   const slower = rows && allPass && rows.reduce((a, r) => a + r.steps, 0) > 2 * rows.reduce((a, r) => a + r.refSteps, 0);
   const due = st?.d && st.next !== undefined && st.next <= Date.now();
   return (
+    <div>
+    {isBoss && (
+      <BossBar p={p} fight={fight} onStart={() => { setCode(starter(p.code)); setRows(null); setBossMsg(""); setFight(Date.now()); }} onQuit={() => setFight(null)} />
+    )}
+    {bossMsg && <div className="callout pink" style={{ marginBottom: 12 }}><b>{bossMsg}</b></div>}
     <div className="grid2">
       <div>
         <div className="row gap" style={{ marginBottom: 8 }}>
@@ -358,6 +460,7 @@ function Practice({ p }: { p: Problem }) {
           </>
         )}
       </div>
+    </div>
     </div>
   );
 }

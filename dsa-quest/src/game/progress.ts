@@ -14,6 +14,10 @@ export interface PState {
   shuf?: number; // shuffle wins
   brk?: number; // things broken in Break It
   quiz?: boolean; // pattern recognized
+  edge?: number; // edge-case hunter wins
+  dry?: number; // dry-run tables completed
+  cx?: number; // complexity guesses right
+  boss?: number; // best boss-fight time (seconds)
 }
 export interface Store {
   v: 1;
@@ -22,6 +26,7 @@ export interface Store {
   days: Record<string, number>; // yyyy-mm-dd -> xp earned that day
   sound: boolean;
   seeded?: boolean;
+  arena?: { best: number; runs: number; history: { at: number; score: number; correct: number }[] };
 }
 
 const KEY = "dsa-quest-v1";
@@ -118,8 +123,13 @@ function award(s: Store, key: string, xp: number, text?: string, silent = false)
 }
 
 /** First run: tick the problems the tracker says are already solved. */
-export function seed(problems: Problem[]) {
-  if (store.seeded) return;
+export function seed(problems: Problem[], patternNames: Record<string, string> = {}) {
+  ALL = problems;
+  PNAME = patternNames;
+  if (store.seeded) {
+    if (!Object.keys(store.earned).some((k) => k.startsWith("badge:"))) mutate((s) => checkBadges(s, true));
+    return;
+  }
   mutate((s) => {
     let k = 0;
     for (const p of problems)
@@ -134,6 +144,7 @@ export function seed(problems: Problem[]) {
         }
         s.earned["done:" + p.id] = baseXP(p);
       }
+    checkBadges(s, true);
     s.seeded = true;
   });
 }
@@ -147,6 +158,7 @@ export function setDone(p: Problem, on: boolean) {
       st.stage = st.stage ?? 0;
       st.next = st.next ?? Date.now() + DAY;
       award(s, "done:" + p.id, baseXP(p), `Solved ${p.title}! 🥉 Bronze`);
+      checkBadges(s);
     } else {
       st.r = false;
     }
@@ -184,7 +196,51 @@ export function setNote(id: string, n: string) {
   });
 }
 
-export function gameWin(p: Problem, game: "det" | "pred" | "shuf" | "brk" | "quiz") {
+let ALL: Problem[] = [];
+let PNAME: Record<string, string> = {};
+
+/** Pattern badges: every problem whose PRIMARY pattern is pid is solved. */
+export function badgeDone(pid: string, s: Store = store) {
+  const ps = ALL.filter((p) => p.pattern === pid);
+  return ps.length > 0 && ps.every((p) => s.p[p.id]?.d);
+}
+function checkBadges(s: Store, silent = false) {
+  const pats = [...new Set(ALL.map((p) => p.pattern))];
+  for (const pid of pats) if (badgeDone(pid, s)) award(s, "badge:" + pid, 30, `🏅 Badge unlocked: ${PNAME[pid] ?? pid}!`, silent);
+}
+
+export function bossWin(p: Problem, seconds: number, mini: boolean) {
+  mutate((s) => {
+    const st = (s.p[p.id] ??= {});
+    st.boss = st.boss ? Math.min(st.boss, seconds) : seconds;
+    award(s, "boss:" + p.id, mini ? 25 : 60, mini ? `🛡️ Mini-boss defeated: ${p.title}!` : `👑 BOSS DEFEATED: ${p.title}!`);
+    if (!st.d) {
+      st.d = true;
+      st.doneAt = Date.now();
+      st.stage = 0;
+      st.next = Date.now() + DAY;
+      award(s, "done:" + p.id, baseXP(p), undefined, true);
+    }
+    checkBadges(s);
+  });
+}
+
+export function arenaFinish(score: number, correct: number) {
+  mutate((s) => {
+    const a = (s.arena ??= { best: 0, runs: 0, history: [] });
+    const isBest = score > a.best;
+    a.runs++;
+    a.best = Math.max(a.best, score);
+    a.history = [...a.history.slice(-19), { at: Date.now(), score, correct }];
+    const xp = Math.min(40, correct * 2);
+    s.earned[`arena:${a.runs}`] = xp;
+    const d = today();
+    s.days[d] = (s.days[d] ?? 0) + xp;
+    setTimeout(() => toast({ text: isBest ? `🏟️ New Arena record: ${score}!` : `Arena run: ${score} points`, xp, big: isBest }), 0);
+  });
+}
+
+export function gameWin(p: Problem, game: "det" | "pred" | "shuf" | "brk" | "quiz" | "edge" | "dry" | "cx") {
   mutate((s) => {
     const st = (s.p[p.id] ??= {});
     if (game === "quiz") {
@@ -193,8 +249,9 @@ export function gameWin(p: Problem, game: "det" | "pred" | "shuf" | "brk" | "qui
     } else {
       const n = (st[game] ?? 0) + 1;
       st[game] = n;
-      const label = { det: "Line Detective", pred: "Prediction", shuf: "Code Shuffle", brk: "Broke it" }[game];
-      if (n <= 3) award(s, `${game}:${p.id}:${n}`, game === "brk" ? 3 : 6, `${label} +XP`);
+      const label = { det: "Line Detective", pred: "Prediction", shuf: "Code Shuffle", brk: "Broke it", edge: "Edge case found", dry: "Dry run nailed", cx: "Complexity called" }[game];
+      const xp = { det: 6, pred: 6, shuf: 6, brk: 3, edge: 10, dry: 10, cx: 6 }[game];
+      if (n <= 3) award(s, `${game}:${p.id}:${n}`, xp, `${label} +XP`);
     }
     if (isGold(st)) award(s, "gold:" + p.id, 20, `🥇 GOLD on ${p.title}!`);
   });
@@ -257,6 +314,7 @@ export function importBackup(json: string, problems: Problem[]) {
       if (v.n) st.n = v.n;
       count++;
     }
+    checkBadges(s);
   });
   toast({ text: `Imported ${count} problems from your tracker`, big: true });
   return { kind: "tracker", count };

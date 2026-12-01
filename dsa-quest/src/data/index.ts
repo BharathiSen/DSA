@@ -34,6 +34,19 @@ export const COMPANIES: { name: string; items: { p: Problem; freq: number; recen
     .sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
 })();
 
+/** Mini-boss = the last non-boss Medium/Hard problem (in solve order) of each pattern with 3+ problems. */
+export const MINIBOSS: Set<string> = (() => {
+  const out = new Set<string>();
+  for (const pt of PATTERNS) {
+    const ps = PROBLEMS.filter((p) => p.pattern === pt.id && !p.boss);
+    if (ps.length < 3) continue;
+    const hard = ps.filter((p) => p.diff !== "Easy");
+    const pick = (hard.length ? hard : ps)[(hard.length ? hard : ps).length - 1];
+    out.add(pick.id);
+  }
+  return out;
+})();
+
 export const problemsOfWorld = (wid: string) => PROBLEMS.filter((p) => p.world === wid);
 export const problemsOfPattern = (pid: string) => PROBLEMS.filter((p) => p.pattern === pid || p.alt === pid);
 
