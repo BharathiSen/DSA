@@ -86,7 +86,8 @@ export function CompanyPage() {
           ))}
         </div>
         <div className="row gap" style={{ marginTop: 12 }}>
-          <button className="btn primary" onClick={startMock}>🎲 Start a 45-min mock round (2 problems)</button>
+          <Link className="btn primary" to={`/interview?company=${encodeURIComponent(c.name)}`}>🎤 Interview simulation for {c.name}</Link>
+          <button className="btn" onClick={startMock}>🎲 Quick 45-min mock (links only)</button>
         </div>
       </div>
       {mock && (

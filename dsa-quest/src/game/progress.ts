@@ -27,6 +27,7 @@ export interface Store {
   sound: boolean;
   seeded?: boolean;
   arena?: { best: number; runs: number; history: { at: number; score: number; correct: number }[] };
+  sims?: SimRecord[];
 }
 
 const KEY = "dsa-quest-v1";
@@ -222,6 +223,31 @@ export function bossWin(p: Problem, seconds: number, mini: boolean) {
       award(s, "done:" + p.id, baseXP(p), undefined, true);
     }
     checkBadges(s);
+  });
+}
+
+export interface SimRecord {
+  at: number;
+  company: string;
+  mode: string;
+  score: number;
+  solved: number;
+  total: number;
+  assisted: boolean;
+  secs: number;
+  verdict: string;
+  ids: string[];
+}
+
+export function simFinish(rec: SimRecord) {
+  mutate((s) => {
+    s.sims = [...(s.sims ?? []).slice(-29), rec];
+    const xp = Math.round(rec.score / 5);
+    const key = `sim:${rec.at}`;
+    s.earned[key] = xp;
+    const d = today();
+    s.days[d] = (s.days[d] ?? 0) + xp;
+    setTimeout(() => toast({ text: `🎤 Interview finished — ${rec.verdict}`, xp, big: rec.solved === rec.total }), 0);
   });
 }
 

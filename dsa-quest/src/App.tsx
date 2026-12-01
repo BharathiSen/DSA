@@ -13,6 +13,7 @@ import LabPage from "./pages/LabPage";
 import { CompaniesPage, CompanyPage } from "./pages/CompaniesPage";
 import StatsPage from "./pages/StatsPage";
 import ArenaPage from "./pages/ArenaPage";
+import InterviewPage from "./pages/InterviewPage";
 
 seed(PROBLEMS, Object.fromEntries(PATTERNS.map((p) => [p.id, p.name])));
 
@@ -134,6 +135,7 @@ export default function App() {
           <nav className="nav">
             <NavLink to="/" end>🗺️ Map</NavLink>
             <NavLink to="/codex">📘 Codex</NavLink>
+            <NavLink to="/interview">🎤 Interview</NavLink>
             <NavLink to="/arena">🏟️ Arena</NavLink>
             <NavLink to="/lab">🔬 Lab</NavLink>
             <NavLink to="/companies">🏢 Companies</NavLink>
@@ -150,6 +152,7 @@ export default function App() {
             <Route path="/codex/:id" element={<PatternPage />} />
             <Route path="/lab" element={<LabPage />} />
             <Route path="/arena" element={<ArenaPage />} />
+            <Route path="/interview" element={<InterviewPage />} />
             <Route path="/companies" element={<CompaniesPage />} />
             <Route path="/companies/:name" element={<CompanyPage />} />
             <Route path="/stats" element={<StatsPage />} />

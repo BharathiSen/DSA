@@ -7,6 +7,8 @@ import type { Problem } from "../data/types";
 import { bossWin, gameWin, reviewDone, setDone, setNote, setRevised, useStore, REVIEW_GAPS } from "../game/progress";
 import { ComplexityRace, DryRun, EdgeHunter } from "../viz/Interview";
 import { CodeView } from "../viz/CodeView";
+import { starter } from "../ui/starter";
+import { CodingAgent } from "../viz/Agent";
 import { useTrace } from "../engine/useTrace";
 import { runTests } from "../engine/runner";
 import type { TestRow } from "../engine/types";
@@ -359,18 +361,6 @@ function Games({ p }: { p: Problem }) {
   );
 }
 
-function starter(code: string) {
-  const lines = code.split("\n");
-  const out: string[] = [];
-  for (const l of lines) {
-    if (/^\s*(def|class) /.test(l) || /^import |^from /.test(l)) {
-      out.push(l);
-      if (/^\s*def /.test(l)) out.push(l.match(/^\s*/)![0] + "    pass", "");
-    } else if (/^\s*def __init__/.test(l)) out.push(l);
-  }
-  return out.join("\n").replace(/\n{3,}/g, "\n\n");
-}
-
 function Practice({ p }: { p: Problem }) {
   const key = "dsa-quest-draft-" + p.id;
   const [code, setCode] = useState(() => localStorage.getItem(key) ?? starter(p.code));
@@ -422,6 +412,9 @@ function Practice({ p }: { p: Problem }) {
         </div>
         <div className="cm-wrap">
           <CodeMirror value={code} theme="dark" height="360px" extensions={[python()]} onChange={setCode} basicSetup={{ foldGutter: false }} />
+        </div>
+        <div style={{ marginTop: 12 }}>
+          <CodingAgent key={p.id} p={p} code={code} />
         </div>
         <p className="muted small" style={{ marginTop: 6 }}>Keep the same function/class name. Your code is tested against the reference solution on {1 + (p.tests?.length ?? 0)} inputs. Drafts autosave.</p>
       </div>

@@ -398,3 +398,13 @@ table.dry td { vertical-align: middle; }
 .arena-timer i { display: block; height: 100%; background: linear-gradient(90deg, var(--lime), var(--amber), var(--red)); transition: width 0.1s linear; }
 .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 980px) { .cmp-grid { grid-template-columns: 1fr; } }
+
+/* ---------- coding agent ---------- */
+.agent { border: 1px solid var(--line2); border-radius: 14px; background: var(--bg2); display: flex; flex-direction: column; }
+.agent-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.agent-log { max-height: 380px; overflow: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.agent.compact .agent-log { max-height: 300px; }
+.amsg { padding: 8px 12px; border-radius: 12px; font-size: 0.88rem; max-width: 100%; }
+.amsg.agent { background: var(--panel2); border: 1px solid var(--line); }
+.amsg.you { align-self: flex-end; background: rgba(34, 211, 238, 0.15); border: 1px solid rgba(34, 211, 238, 0.4); }
+.agent-actions { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px; border-top: 1px solid var(--line); }
